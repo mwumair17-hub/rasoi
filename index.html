@@ -83,7 +83,6 @@
       align-items: center;
       gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #111; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-loc { background: #1d4ed8; color: #fff; padding: 8px 12px; font-size: 0.86rem; margin-top: 6px; }
@@ -249,7 +248,7 @@
   <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
   <a id="headerWaLink" class="header-wa-btn" href="https://wa.me/923377292931" target="_blank" rel="noopener">
     <span>💬 واٹس ایپ رابطہ:</span>
-    <span id="headerWaDisplay" class="ltr-num">0337-7292931</span>
+    <span class="ltr-num">0337-7292931</span>
   </a>
 </header>
 
@@ -258,7 +257,6 @@
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <a id="barWaLink" class="btn btn-success" href="https://wa.me/923377292931" target="_blank" rel="noopener">💬 واٹس ایپ</a>
     <button class="btn btn-accent" onclick="openCart()">کارٹ اور آرڈر (<span id="topCount">0</span>)</button>
-    <button class="btn btn-primary" onclick="openAdmin()">واٹس ایپ نمبر سیٹ کریں</button>
   </div>
 </div>
 
@@ -303,25 +301,8 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="adminModal">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h2>واٹس ایپ سیٹنگز</h2>
-      <button class="btn" onclick="closeAdmin()">✕</button>
-    </div>
-    <div class="field">
-      <label>ریسٹورنٹ واٹس ایپ نمبر (مثلاً 0337-7292931 یا 923377292931)</label>
-      <input id="waNumberInput" type="text" placeholder="0337-7292931" />
-    </div>
-    <div style="margin-top:14px; display:flex; gap:8px;">
-      <button class="btn btn-primary" onclick="saveWaNumber()">محفوظ کریں</button>
-    </div>
-  </div>
-</div>
-
 <script>
-const DEFAULT_WA_NUMBER = "923377292931";
-const DEFAULT_WA_DISPLAY = "0337-7292931";
+const WA_NUMBER = "923377292931";
 
 const MENU_DATA = [
   {
@@ -548,33 +529,12 @@ const MENU_DATA = [
 
 let selectedCategory = "All";
 let cart = [];
-let waNumber = localStorage.getItem("rasoi_wa_number") || DEFAULT_WA_NUMBER;
-let waDisplay = localStorage.getItem("rasoi_wa_display") || DEFAULT_WA_DISPLAY;
 let customerLocationUrl = "";
 
-function formatWaIntl(num) {
-  const digits = (num || DEFAULT_WA_NUMBER).replace(/\D/g, "");
-  return digits.startsWith("0") ? "92" + digits.slice(1) : digits;
-}
-
-function formatWaDisplay(num) {
-  const digits = (num || DEFAULT_WA_DISPLAY).replace(/\D/g, "");
-  if (digits.length === 11 && digits.startsWith("0")) {
-    return digits.slice(0, 4) + "-" + digits.slice(4);
-  }
-  if (digits.length === 12 && digits.startsWith("92")) {
-    const local = "0" + digits.slice(2);
-    return local.slice(0, 4) + "-" + local.slice(4);
-  }
-  return num || DEFAULT_WA_DISPLAY;
-}
-
 function updateWaLinks() {
-  const intl = formatWaIntl(waNumber);
-  const href = `https://wa.me/${intl}`;
+  const href = `https://wa.me/${WA_NUMBER}`;
   document.getElementById("headerWaLink").href = href;
   document.getElementById("barWaLink").href = href;
-  document.getElementById("headerWaDisplay").textContent = waDisplay;
 }
 
 function renderCategories() {
@@ -727,29 +687,8 @@ function sendWhatsAppOrder() {
   });
   msg += `----------------\n*کل بل: Rs. ${total}*`;
 
-  const cleanNum = formatWaIntl(waNumber);
-  const url = `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`;
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank");
-}
-
-function openAdmin() {
-  document.getElementById("waNumberInput").value = waDisplay;
-  document.getElementById("adminModal").classList.add("open");
-}
-
-function closeAdmin() {
-  document.getElementById("adminModal").classList.remove("open");
-}
-
-function saveWaNumber() {
-  const raw = document.getElementById("waNumberInput").value.trim() || DEFAULT_WA_DISPLAY;
-  waNumber = formatWaIntl(raw);
-  waDisplay = formatWaDisplay(raw);
-  localStorage.setItem("rasoi_wa_number", waNumber);
-  localStorage.setItem("rasoi_wa_display", waDisplay);
-  updateWaLinks();
-  closeAdmin();
-  alert("واٹس ایپ نمبر محفوظ ہو گیا۔");
 }
 
 document.getElementById("searchInput").addEventListener("input", renderMenu);
