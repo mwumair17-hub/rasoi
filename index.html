@@ -111,7 +111,7 @@
       z-index: 40;
       background: rgba(255, 253, 245, 0.97);
       border-bottom: 2px solid #f1dfab;
-      padding: 10px 0 8px;
+      padding: 10px 0 10px;
       box-shadow: 0 4px 12px rgba(74, 18, 89, 0.05);
     }
 
@@ -158,32 +158,37 @@
     .cat-bar-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 14px 4px;
+      padding: 0 14px 2px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .scroll-arrow {
+    .cat-nav-btn {
       flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--jamni);
-      background: #fef9c3;
-      color: var(--jamni-dark);
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--jamni);
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      color: var(--jamni-dark);
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
-    .scroll-arrow:hover {
-      background: var(--jamni);
+    .cat-nav-btn:hover {
+      background: var(--jamni-dark);
       color: #fde047;
+      transform: translateY(-1px);
+    }
+
+    .cat-nav-btn:active {
+      transform: scale(0.97);
     }
 
     .cats {
@@ -212,6 +217,12 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--jamni);
+      background: #fefce8;
     }
 
     .cat-btn.active {
@@ -499,9 +510,9 @@
     <button type="button" class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
   </div>
   <div class="cat-bar-wrap">
-    <button type="button" class="scroll-arrow" onclick="scrollCats(-260)" title="آگے بڑھیں">→</button>
+    <button type="button" class="cat-nav-btn" onclick="slideCats('prev')" title="پچھلی کیٹیگریز">✨ پچھلی</button>
     <div class="cats" id="catBar"></div>
-    <button type="button" class="scroll-arrow" onclick="scrollCats(260)" title="پیچھے جائیں">←</button>
+    <button type="button" class="cat-nav-btn" onclick="slideCats('next')" title="مزید کیٹیگریز">مزید ✨</button>
   </div>
 </div>
 
@@ -805,9 +816,13 @@ let selectedCategory = "All";
 let cart = [];
 let customerLocationUrl = "";
 
-function scrollCats(amount) {
+function slideCats(dir) {
   const bar = document.getElementById("catBar");
-  if (bar) bar.scrollBy({ left: amount, behavior: "smooth" });
+  if (!bar) return;
+  // RTL میں آگے کی طرف سکرول کرنے کے لیے منفی اور پیچھے کے لیے مثبت ویلیو استعمال ہوتی ہے
+  const step = 280;
+  const delta = dir === "next" ? -step : step;
+  bar.scrollBy({ left: delta, behavior: "smooth" });
 }
 
 function renderCategories() {
