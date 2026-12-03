@@ -9,17 +9,16 @@
     :root {
       --bg: #fffdf5;
       --surface: #ffffff;
-      --primary: #eab308;
-      --primary-dark: #ca8a04;
+      --jamni: #4a1259;
+      --jamni-dark: #2c0736;
       --gold: #facc15;
+      --yellow: #eab308;
       --gold-light: #fef9c3;
-      --ink-dark: #1c1917;
-      --text: #1c1917;
       --muted: #57534e;
       --border: #f3e8c8;
       --wa: #16a34a;
-      --shadow-sm: 0 4px 12px rgba(202, 138, 4, 0.08);
-      --shadow-md: 0 10px 25px rgba(202, 138, 4, 0.16);
+      --shadow-sm: 0 4px 12px rgba(74, 18, 89, 0.06);
+      --shadow-md: 0 10px 25px rgba(74, 18, 89, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +26,7 @@
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--jamni-dark);
       line-height: 1.65;
       padding-bottom: 100px;
     }
@@ -39,11 +38,11 @@
     }
 
     header {
-      background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #eab308 100%);
-      color: var(--ink-dark);
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: var(--jamni-dark);
       padding: 28px 16px 34px;
       text-align: center;
-      border-bottom: 5px solid #a16207;
+      border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
     }
 
@@ -51,9 +50,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(28, 25, 23, 0.12);
-      border: 1px solid rgba(28, 25, 23, 0.35);
-      color: var(--ink-dark);
+      background: rgba(74, 18, 89, 0.10);
+      border: 1.5px solid var(--jamni);
+      color: var(--jamni-dark);
       padding: 4px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -62,24 +61,23 @@
     }
 
     header h1 {
-      font-size: 2.25rem;
-      color: var(--ink-dark);
+      font-size: 2.3rem;
+      color: var(--jamni-dark);
       font-weight: 900;
-      text-shadow: 0 1px 2px rgba(255,255,255,0.4);
     }
 
     header .sub {
       font-size: 1.02rem;
-      color: #292524;
-      font-weight: 600;
+      color: var(--jamni);
+      font-weight: 700;
       margin-top: 2px;
     }
 
     header .ceo {
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 8px;
-      color: #1c1917;
+      color: var(--jamni-dark);
     }
 
     .header-actions {
@@ -104,16 +102,16 @@
     }
 
     .pill-wa { background: var(--wa); color: #fff; }
-    .pill-qr { background: #1c1917; color: #fde047; }
+    .pill-qr { background: var(--jamni-dark); color: #fde047; }
 
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(255, 253, 245, 0.97);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid #f1dfab;
       padding: 10px 0 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 12px rgba(74, 18, 89, 0.05);
     }
 
     .controls {
@@ -147,11 +145,13 @@
       border-radius: 12px;
       font-size: 0.96rem;
       background: #fff;
+      color: var(--jamni-dark);
+      font-weight: 600;
     }
 
     .search-box:focus {
       outline: none;
-      border-color: var(--primary-dark);
+      border-color: var(--jamni);
     }
 
     .cat-bar-wrap {
@@ -168,10 +168,10 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1.5px solid #ca8a04;
+      border: 2px solid var(--jamni);
       background: #fef9c3;
-      color: var(--ink-dark);
-      font-weight: 800;
+      color: var(--jamni-dark);
+      font-weight: 900;
       font-size: 1rem;
       cursor: pointer;
       display: inline-flex;
@@ -181,8 +181,8 @@
     }
 
     .scroll-arrow:hover {
-      background: #eab308;
-      color: var(--ink-dark);
+      background: var(--jamni);
+      color: #fde047;
     }
 
     .cats {
@@ -207,17 +207,17 @@
       border-radius: 999px;
       border: 1.5px solid #e5d49f;
       background: #fff;
-      color: var(--text);
-      font-weight: 700;
+      color: var(--jamni-dark);
+      font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
     }
 
     .cat-btn.active {
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: var(--ink-dark);
-      border-color: #a16207;
-      font-weight: 800;
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: var(--jamni-dark);
+      border: 2px solid var(--jamni);
+      font-weight: 900;
     }
 
     .container {
@@ -229,8 +229,8 @@
     .section-header {
       margin: 24px 0 14px;
       padding: 10px 16px;
-      background: linear-gradient(90deg, rgba(250,204,21,0.28), rgba(234,179,8,0.10));
-      border-right: 5px solid #ca8a04;
+      background: linear-gradient(90deg, rgba(250,204,21,0.32), rgba(234,179,8,0.12));
+      border-right: 5px solid var(--jamni);
       border-radius: 10px;
       display: flex;
       justify-content: space-between;
@@ -238,9 +238,9 @@
     }
 
     .section-title {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: var(--ink-dark);
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--jamni-dark);
       display: flex;
       align-items: center;
       gap: 9px;
@@ -248,12 +248,12 @@
 
     .section-count {
       background: #fff;
-      color: #854d0e;
-      border: 1px solid #e5d49f;
+      color: var(--jamni);
+      border: 1.5px solid var(--jamni);
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .grid {
@@ -264,7 +264,7 @@
 
     .item-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       display: flex;
@@ -285,7 +285,8 @@
       height: 38px;
       border-radius: 11px;
       background: linear-gradient(135deg, #fef9c3, #fde047);
-      border: 1px solid #eab30888;
+      border: 1.5px solid var(--jamni);
+      color: var(--jamni-dark);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -295,8 +296,8 @@
 
     .item-name {
       font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--text);
+      font-weight: 900;
+      color: var(--jamni-dark);
       line-height: 1.4;
     }
 
@@ -310,23 +311,26 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      border-top: 1px dashed #e5d49f;
     }
 
     .add-btn {
       flex: 1 1 115px;
       background: var(--gold-light);
-      border: 1.5px solid #eab308;
-      color: #1c1917;
+      border: 1.5px solid #ca8a04;
+      color: var(--jamni-dark);
       padding: 8px 10px;
       border-radius: 10px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       font-size: 0.86rem;
     }
 
-    .add-btn:hover { background: var(--gold); }
+    .add-btn:hover {
+      background: var(--gold);
+      border-color: var(--jamni);
+    }
 
     .cart-bar {
       position: fixed;
@@ -335,16 +339,16 @@
       right: 12px;
       max-width: 1096px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: var(--ink-dark);
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: var(--jamni-dark);
       padding: 12px 18px;
       border-radius: 16px;
-      border: 2px solid #a16207;
+      border: 2.5px solid var(--jamni);
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 50;
-      box-shadow: 0 10px 28px rgba(161, 98, 7, 0.28);
+      box-shadow: 0 10px 28px rgba(74, 18, 89, 0.22);
     }
 
     .cart-info {
@@ -352,7 +356,8 @@
       align-items: center;
       gap: 10px;
       font-size: 0.96rem;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--jamni-dark);
     }
 
     .btn {
@@ -367,15 +372,15 @@
       gap: 6px;
     }
 
-    .btn-accent { background: #1c1917; color: #fde047; }
+    .btn-accent { background: var(--jamni-dark); color: #fde047; }
     .btn-success { background: var(--wa); color: #fff; }
-    .btn-loc { background: #1d4ed8; color: #fff; padding: 8px 13px; font-size: 0.85rem; margin-top: 7px; }
+    .btn-loc { background: var(--jamni); color: #fde047; padding: 8px 13px; font-size: 0.85rem; margin-top: 7px; }
 
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.65);
+      background: rgba(44, 7, 54, 0.65);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -386,14 +391,14 @@
 
     .modal {
       background: #fff;
-      color: var(--text);
+      color: var(--jamni-dark);
       width: 100%;
       max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 18px;
       padding: 20px;
-      border-top: 5px solid var(--primary);
+      border-top: 5px solid var(--jamni);
     }
 
     .modal-head {
@@ -405,7 +410,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .modal h2 { color: #854d0e; font-size: 1.2rem; }
+    .modal h2 { color: var(--jamni-dark); font-size: 1.2rem; font-weight: 900; }
 
     .cart-line {
       display: flex;
@@ -421,27 +426,29 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-weight: 800;
+      border: 1.5px solid var(--jamni);
+      background: #fef9c3;
+      color: var(--jamni-dark);
+      font-weight: 900;
       cursor: pointer;
     }
 
     .field { margin-top: 11px; }
-    .field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-dark); }
+    .field label { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; color: var(--jamni-dark); }
     .field input {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       font-size: 0.95rem;
+      color: var(--jamni-dark);
     }
 
     .loc-status { font-size: 0.82rem; color: var(--muted); margin-top: 5px; word-break: break-all; }
 
     .summary-box {
       background: #fefce8;
-      border: 1.5px solid #fde047;
+      border: 1.5px solid #eab308;
       border-radius: 12px;
       padding: 12px 14px;
       margin-top: 14px;
@@ -451,15 +458,15 @@
       display: flex;
       justify-content: space-between;
       font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink-dark);
+      font-weight: 900;
+      color: var(--jamni-dark);
     }
 
     .qr-box { text-align: center; padding: 14px 6px; }
     .qr-box img {
       width: 220px;
       height: 220px;
-      border: 4px solid #eab308;
+      border: 4px solid var(--jamni);
       border-radius: 14px;
       padding: 8px;
       background: #fff;
@@ -546,5 +553,80 @@
     </div>
     <div class="qr-box">
       <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmwumair17-hub.github.io%2Frasoi%2F" alt="Rasoi Menu QR Code" />
-      <p style="margin-top:12px; font-weight:700; color:var(--ink-dark);">کیمرے سے سکین کریں — سیدھا مینو کھلے گا (بغیر کسی اشتہار کے)</p>
-      <p
+      <p style="margin-top:12px; font-weight:800; color:var(--jamni-dark);">کیمرے سے سکین کریں — سیدھا مینو کھلے گا (بغیر کسی اشتہار کے)</p>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px; direction:ltr;">https://mwumair17-hub.github.io/rasoi/</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "923377292931";
+
+const MENU_DATA = [
+  {
+    category: "اسپیشل پلیٹرز",
+    icon: "🍱",
+    items: [
+      { name: "SP رسوئی سمال کچن پلیٹر", desc: "چکن ہری مرچ، دال ہانڈی، ہاف ویجی ٹیبل رائس، 3 پر ہیڈ، 3 کھیر، 100 گرام کھویا برفی، 1 لیٹر کوک", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی پلیٹر", desc: "1/2 کلو SP رسوئی چکن کڑاہی، ہاف SP رسوئی بیف پلاؤ، (4P) تکہ بوٹی، (4P) ملائی بوٹی، (4P) گرین بوٹی، 3 ریشمی کباب، 1 لیگ پیس، 4 پر ہیڈ، 4 گرم گلاب جامن، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 2799 }] },
+      { name: "اسپیشل رسوئی کباب پلیٹر", desc: "2 بیف کباب، 2 ریشمی کباب، 2 ترکش کباب، 2 کباب مصالحہ، ہاف پلین رائس، 1 تندوری پراٹھا", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی مکس باربی کیو پلیٹر", desc: "(8P) تکہ بوٹی، (8P) ملائی بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، ہاف ویجی ٹیبل رائس، 2 نان", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی مکس باربی کیو فیملی پلیٹر", desc: "چکن کڑاہی، 3 قلمی تکہ، (8P) تکہ بوٹی، (8P) ملائی بوٹی، (8P) اچاری بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، (2P) گولہ کباب، ہاف بیف پلاؤ، 4 نان، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 3999 }] }
+    ]
+  },
+  {
+    category: "سجی، کُنّہ اور اسپیشل",
+    icon: "👑",
+    items: [
+      { name: "اسپیشل مٹن کھڈا سجی", desc: "Per KG", prices: [{ label: "Per KG", price: 3600 }] },
+      { name: "اسپیشل چکن سجی", desc: "Full Charga", prices: [{ label: "Full Charga", price: 1800 }] },
+      { name: "دیسی مرغ بٹ کڑاہی", desc: "Per KG", prices: [{ label: "Per KG", price: 3200 }] },
+      { name: "اسپیشل بٹیر کڑاہی", desc: "8 PC", prices: [{ label: "8 PC", price: 2000 }] },
+      { name: "SP رسوئی مٹن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
+      { name: "مٹن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
+      { name: "مٹن کُنّہ روش", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1500 }] },
+      { name: "SP رسوئی بیف کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
+      { name: "بیف سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
+      { name: "SP رسوئی چکن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
+      { name: "چکن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
+      { name: "مٹن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1800 }] },
+      { name: "بیف بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1200 }] },
+      { name: "چکن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1000 }] },
+      { name: "مٹن دم پخت", desc: "آرڈر ٹائم 3 گھنٹے", prices: [{ label: "فل", price: 4200 }] },
+      { name: "چکن دم پخت", desc: "", prices: [{ label: "فل", price: 2200 }] }
+    ]
+  },
+  {
+    category: "باربی کیو Lover",
+    icon: "🔥",
+    items: [
+      { name: "تکہ بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
+      { name: "قلمی تکہ (4P)", desc: "", prices: [{ label: "4P", price: 800 }] },
+      { name: "ملائی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1200 }] },
+      { name: "افغانی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
+      { name: "چکن اچاری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
+      { name: "کستوری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
+      { name: "گرین بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
+      { name: "ترکش بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1400 }] },
+      { name: "چشتو بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
+      { name: "چکن نمکین تکہ بوٹی (فی کلو)", desc: "", prices: [{ label: "فی کلو", price: 1600 }] },
+      { name: "لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 350 }] },
+      { name: "چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
+      { name: "چکن ملائی لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
+      { name: "چکن ملائی چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 450 }] },
+      { name: "چکن کباب (6P)", desc: "", prices: [{ label: "6P", price: 900 }] },
+      { name: "ریشمی کباب (6P)", desc: "", prices: [{ label: "6P", price: 1000 }] },
+      { name: "ترکش کباب (6P)", desc: "", prices: [{ label: "6P", price: 1600 }] },
+      { name: "گولہ کباب (4P)", desc: "", prices: [{ label: "4P", price: 650 }] },
+      { name: "بیف کباب", desc: "", prices: [{ label: "فل", price: 1200 }] },
+      { name: "گرل فش", desc: "", prices: [{ label: "فل", price: 1600 }] },
+      { name: "افغانی گرل فش", desc: "", prices: [{ label: "فل", price: 1700 }] }
+    ]
+  },
+  {
+    category: "مٹن Lover",
+    icon: "🍖",
+    items: [
+      { name: "SP رسوئی مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن پشاوری", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
+      { name: "مٹن مکھنی کڑاہی", desc: "",
