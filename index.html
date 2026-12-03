@@ -4,299 +4,564 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسوئی - RASOI Restaurant & Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fffaf0;
-      --card: #ffffff;
-      --primary: #5b186a;
-      --accent: #eab308;
-      --dark: #1c1917;
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --primary: #4a1259;
+      --primary-dark: #2c0736;
+      --gold: #eab308;
+      --gold-light: #fef9c3;
+      --gold-dark: #b45309;
+      --text: #1c1917;
       --muted: #57534e;
-      --border: #e7e5e4;
-      --success: #15803d;
+      --border: #ede8df;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --shadow-sm: 0 4px 12px rgba(44, 7, 54, 0.05);
+      --shadow-md: 0 10px 25px rgba(44, 7, 54, 0.10);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--dark);
-      line-height: 1.6;
-      padding-bottom: 90px;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#e7dec8 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 100px;
     }
+
+    .urdu-title {
+      font-family: "Noto Nastaliq Urdu", serif;
+      line-height: 1.9;
+    }
+
     .ltr-num {
       unicode-bidi: isolate;
       direction: ltr;
       display: inline-block;
     }
+
+    /* Hero Header */
     header {
-      background: linear-gradient(135deg, #2e0938, var(--primary));
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #6b1d80 100%);
       color: #fff;
-      padding: 24px 16px;
+      padding: 28px 16px 34px;
       text-align: center;
-      border-bottom: 5px solid var(--accent);
+      position: relative;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: var(--shadow-md);
     }
-    header h1 { font-size: 2rem; color: var(--accent); margin-bottom: 4px; }
-    header .sub { font-size: 1rem; opacity: 0.95; }
-    header .ceo { font-size: 0.88rem; margin-top: 6px; color: #fde047; }
-    .header-wa-btn {
+
+    .brand-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 16px;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      color: #fde047;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    header .sub {
+      font-size: 1.02rem;
+      color: #f5f3ff;
+      margin-top: 2px;
+      opacity: 0.95;
+    }
+
+    header .ceo {
+      font-size: 0.88rem;
+      margin-top: 8px;
+      color: #fde68a;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .header-wa-btn:hover { background: #15803d; }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .pill-wa { background: var(--wa); color: #fff; }
+    .pill-qr { background: var(--gold); color: #1c1917; }
+
+    /* Sticky Top Toolbar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 251, 247, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
 
     .controls {
-      max-width: 1100px;
-      margin: 16px auto;
+      max-width: 1120px;
+      margin: 0 auto 10px;
       padding: 0 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      justify-content: space-between;
     }
-    .search-box {
-      flex: 1 1 260px;
-      padding: 10px 14px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      background: #fff;
-    }
-    .btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.92rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-accent { background: var(--accent); color: #111; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-loc { background: #1d4ed8; color: #fff; padding: 8px 12px; font-size: 0.86rem; margin-top: 6px; }
 
-    .cats {
-      max-width: 1100px;
-      margin: 0 auto 18px;
-      padding: 0 14px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
     }
-    .cat-btn {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+
+    .search-wrap span {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
       background: #fff;
-      color: var(--dark);
-      font-weight: 600;
-      cursor: pointer;
+      transition: border-color 0.2s;
     }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
+
+    .search-box:focus {
+      outline: none;
       border-color: var(--primary);
     }
 
-    .container {
-      max-width: 1100px;
+    .cats {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 14px;
+      padding: 0 14px 4px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .section-title {
-      font-size: 1.35rem;
+    .cats::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
       color: var(--primary);
-      margin: 22px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--accent);
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(74, 18, 89, 0.25);
+    }
+
+    /* Menu Sections & Cards */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 14px 0;
+    }
+
+    .section-header {
+      margin: 26px 0 14px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(234,179,8,0.14), rgba(74,18,89,0.08));
+      border-right: 5px solid var(--primary);
+      border-radius: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-count {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
+
     .item-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .item-name { font-size: 1.08rem; font-weight: 700; color: var(--dark); }
-    .item-desc { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #d6c5a9;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dish-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 1px solid #f59e0b55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
     .price-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
     }
-    .add-btn {
-      flex: 1;
-      background: #fef9c3;
-      border: 1px solid #eab308;
-      color: #1c1917;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-    .add-btn:hover { background: var(--accent); }
 
+    .add-btn {
+      flex: 1 1 115px;
+      background: var(--gold-light);
+      border: 1.5px solid #eab308;
+      color: #1c1917;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      transform: scale(1.02);
+    }
+
+    /* Floating Bottom Cart Bar */
     .cart-bar {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--primary);
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 1096px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       padding: 12px 18px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(234, 179, 8, 0.45);
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 50;
-      box-shadow: 0 -4px 14px rgba(0,0,0,0.15);
+      box-shadow: 0 10px 28px rgba(44, 7, 54, 0.35);
     }
 
+    .cart-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-accent { background: var(--gold); color: #111; }
+    .btn-success { background: var(--wa); color: #fff; }
+    .btn-loc { background: #1d4ed8; color: #fff; padding: 8px 13px; font-size: 0.85rem; margin-top: 7px; }
+
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(20, 6, 26, 0.65);
+      backdrop-filter: blur(4px);
       z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
+
     .modal-backdrop.open { display: flex; }
+
     .modal {
       background: #fff;
-      color: var(--dark);
+      color: var(--text);
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border-top: 5px solid var(--gold);
     }
-    .modal h2 { margin-bottom: 12px; color: var(--primary); }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal h2 { color: var(--primary); font-size: 1.2rem; }
+
     .cart-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       gap: 8px;
     }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
+
+    .qty-controls { display: flex; align-items: center; gap: 7px; }
     .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      background: #f5f5f4;
-      font-weight: bold;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
       cursor: pointer;
     }
-    .field { margin-top: 10px; }
-    .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+
+    .field { margin-top: 11px; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: var(--primary-dark); }
     .field input {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       font-size: 0.95rem;
     }
-    .loc-status { font-size: 0.82rem; color: var(--muted); margin-top: 4px; word-break: break-all; }
+
+    .loc-status { font-size: 0.82rem; color: var(--muted); margin-top: 5px; word-break: break-all; }
+
     .summary-box {
-      background: #fafaf9;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 12px;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
     }
-    .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
-    .total-line { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 14px 6px;
+    }
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      border: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 8px;
+      background: #fff;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>رسوئی - RASOI</h1>
-  <div class="sub">Restaurant &amp; Cafe — مکمل ڈیجیٹل مینو اور آرڈر</div>
-  <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
-  <a id="headerWaLink" class="header-wa-btn" href="https://wa.me/923377292931" target="_blank" rel="noopener">
-    <span>💬 واٹس ایپ رابطہ:</span>
-    <span class="ltr-num">0337-7292931</span>
-  </a>
+  <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
+  <h1 class="urdu-title">رسوئی — RASOI</h1>
+  <div class="sub">Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
+  <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
+  <div class="header-actions">
+    <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
+      <span>💬 واٹس ایپ رابطہ:</span>
+      <span class="ltr-num">0337-7292931</span>
+    </a>
+    <button class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
+  </div>
 </header>
 
-<div class="controls">
-  <input id="searchInput" class="search-box" type="text" placeholder="ڈش تلاش کریں (مثلاً کڑاہی، بریانی، نان، چائے)..." />
-  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <a id="barWaLink" class="btn btn-success" href="https://wa.me/923377292931" target="_blank" rel="noopener">💬 واٹس ایپ</a>
-    <button class="btn btn-accent" onclick="openCart()">کارٹ اور آرڈر (<span id="topCount">0</span>)</button>
+<div class="sticky-nav">
+  <div class="controls">
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input id="searchInput" class="search-box" type="text" placeholder="اپنی پسندیدہ ڈش تلاش کریں (کڑاہی، بریانی، سجی، نان، چائے)..." />
+    </div>
+    <button class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
   </div>
+  <div class="cats" id="catBar"></div>
 </div>
 
-<div class="cats" id="catBar"></div>
 <main class="container" id="menuContainer"></main>
 
 <div class="cart-bar">
-  <div>
-    <strong id="barItems">0 آئٹمز</strong> — کل: <strong id="barTotal">Rs. 0</strong>
+  <div class="cart-info">
+    <span>🛍️</span>
+    <div><strong id="barItems">0 آئٹمز</strong> • کل بل: <strong id="barTotal">Rs. 0</strong></div>
   </div>
-  <button class="btn btn-accent" onclick="openCart()">آرڈر دیکھیں</button>
+  <button class="btn btn-accent" onclick="openCart()">آرڈر مکمل کریں ←</button>
 </div>
 
+<!-- Order Cart Modal -->
 <div class="modal-backdrop" id="cartModal">
   <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h2>آپ کا آرڈر</h2>
+    <div class="modal-head">
+      <h2>🛒 آپ کا آرڈر</h2>
       <button class="btn" onclick="closeCart()">✕</button>
     </div>
     <div id="cartItemsList"></div>
     <div class="field">
-      <label>آپ کا نام</label>
-      <input id="custName" type="text" placeholder="نام لکھیں" />
+      <label>👤 آپ کا نام</label>
+      <input id="custName" type="text" placeholder="اپنا نام لکھیں" />
     </div>
     <div class="field">
-      <label>فون نمبر</label>
+      <label>📱 فون نمبر</label>
       <input id="custPhone" type="tel" placeholder="03XX-XXXXXXX" />
     </div>
     <div class="field">
-      <label>مکمل پتہ اور لوکیشن</label>
+      <label>🏠 مکمل پتہ اور ڈیلیوری لوکیشن</label>
       <input id="custAddress" type="text" placeholder="گلی، محلہ، مکان نمبر یا قریبی نشانی لکھیں" />
       <button type="button" class="btn btn-loc" onclick="fetchLocation()">📍 موجودہ GPS لوکیشن شامل کریں</button>
-      <div id="locStatus" class="loc-status">لوکیشن ابھی شامل نہیں کی گئی (آپ پتے کے ساتھ لوکیشن لنک بھی شامل کر سکتے ہیں)۔</div>
+      <div id="locStatus" class="loc-status">لوکیشن ابھی شامل نہیں کی گئی (آپ پتے کے ساتھ لوکیشن لنک بھی بھیج سکتے ہیں)۔</div>
     </div>
     <div class="summary-box">
-      <div class="summary-line total-line"><span>ٹوٹل بل:</span><span id="grandTotalText">Rs. 0</span></div>
+      <div class="total-line"><span>ٹوٹل بل:</span><span id="grandTotalText">Rs. 0</span></div>
     </div>
     <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-      <button class="btn btn-success" style="flex:1;" onclick="sendWhatsAppOrder()">واٹس ایپ پر آرڈر بھیجیں</button>
-      <button class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">خالی کریں</button>
+      <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="sendWhatsAppOrder()">💬 واٹس ایپ پر آرڈر بھیجیں</button>
+      <button class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">🗑️ خالی کریں</button>
+    </div>
+  </div>
+</div>
+
+<!-- Direct QR Modal -->
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📲 رسوئی مینو QR کوڈ</h2>
+      <button class="btn" onclick="closeQrModal()">✕</button>
+    </div>
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmwumair17-hub.github.io%2Frasoi%2F" alt="Rasoi Menu QR Code" />
+      <p style="margin-top:12px; font-weight:700; color:var(--primary-dark);">کیمرے سے سکین کریں — سیدھا مینو کھلے گا (بغیر کسی اشتہار کے)</p>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px; direction:ltr;">https://mwumair17-hub.github.io/rasoi/</p>
     </div>
   </div>
 </div>
@@ -307,6 +572,7 @@ const WA_NUMBER = "923377292931";
 const MENU_DATA = [
   {
     category: "اسپیشل پلیٹرز",
+    icon: "🍱",
     items: [
       { name: "SP رسوئی سمال کچن پلیٹر", desc: "چکن ہری مرچ، دال ہانڈی، ہاف ویجی ٹیبل رائس، 3 پر ہیڈ، 3 کھیر، 100 گرام کھویا برفی، 1 لیٹر کوک", prices: [{ label: "پلیٹر", price: 1999 }] },
       { name: "SP رسوئی پلیٹر", desc: "1/2 کلو SP رسوئی چکن کڑاہی، ہاف SP رسوئی بیف پلاؤ، (4P) تکہ بوٹی، (4P) ملائی بوٹی، (4P) گرین بوٹی، 3 ریشمی کباب، 1 لیگ پیس، 4 پر ہیڈ، 4 گرم گلاب جامن، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 2799 }] },
@@ -317,6 +583,7 @@ const MENU_DATA = [
   },
   {
     category: "سجی، کُنّہ اور اسپیشل",
+    icon: "👑",
     items: [
       { name: "اسپیشل مٹن کھڈا سجی", desc: "Per KG", prices: [{ label: "Per KG", price: 3600 }] },
       { name: "اسپیشل چکن سجی", desc: "Full Charga", prices: [{ label: "Full Charga", price: 1800 }] },
@@ -338,6 +605,7 @@ const MENU_DATA = [
   },
   {
     category: "باربی کیو Lover",
+    icon: "🔥",
     items: [
       { name: "تکہ بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
       { name: "قلمی تکہ (4P)", desc: "", prices: [{ label: "4P", price: 800 }] },
@@ -364,6 +632,7 @@ const MENU_DATA = [
   },
   {
     category: "مٹن Lover",
+    icon: "🍖",
     items: [
       { name: "SP رسوئی مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
       { name: "مٹن پشاوری", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
@@ -381,6 +650,7 @@ const MENU_DATA = [
   },
   {
     category: "بیف Lover",
+    icon: "🥩",
     items: [
       { name: "SP رسوئی بیف بون لیس", desc: "", prices: [{ label: "ہاف", price: 1250 }, { label: "فل", price: 2400 }] },
       { name: "SP رسوئی بیف کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
@@ -399,6 +669,7 @@ const MENU_DATA = [
   },
   {
     category: "چکن Lover",
+    icon: "🍗",
     items: [
       { name: "SP رسوئی چکن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
       { name: "چکن مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
@@ -415,6 +686,7 @@ const MENU_DATA = [
   },
   {
     category: "ہانڈی Lover",
+    icon: "🍲",
     items: [
       { name: "SP رسوئی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
       { name: "چکن مکھنی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
@@ -432,6 +704,7 @@ const MENU_DATA = [
   },
   {
     category: "چائنیز Lover",
+    icon: "🥡",
     items: [
       { name: "چکن منچورین", desc: "", prices: [{ label: "فل", price: 700 }] },
       { name: "چکن شاسلک ود رائس", desc: "", prices: [{ label: "فل", price: 1000 }] },
@@ -442,6 +715,7 @@ const MENU_DATA = [
   },
   {
     category: "رائس Lover",
+    icon: "🍚",
     items: [
       { name: "کابلی پلاؤ", desc: "", prices: [{ label: "ہاف", price: 550 }, { label: "فل", price: 1000 }] },
       { name: "SP رسوئی بیف پلاؤ", desc: "", prices: [{ label: "ہاف", price: 550 }, { label: "فل", price: 1000 }] },
@@ -456,6 +730,7 @@ const MENU_DATA = [
   },
   {
     category: "شاہی دال Lover",
+    icon: "🥘",
     items: [
       { name: "SP رسوئی شاہی دال", desc: "", prices: [{ label: "فل", price: 600 }] },
       { name: "SP رسوئی دال ہانڈی", desc: "", prices: [{ label: "فل", price: 450 }] },
@@ -467,6 +742,7 @@ const MENU_DATA = [
   },
   {
     category: "سوپ Lover",
+    icon: "🥣",
     items: [
       { name: "SP رسوئی سوپ", desc: "", prices: [{ label: "ہاف", price: 400 }, { label: "فل", price: 800 }] },
       { name: "ہاٹ & سار سوپ", desc: "", prices: [{ label: "ہاف", price: 400 }, { label: "فل", price: 800 }] },
@@ -476,6 +752,7 @@ const MENU_DATA = [
   },
   {
     category: "تندوری نان Lover",
+    icon: "🫓",
     items: [
       { name: "SP رسوئی نٹس نان", desc: "", prices: [{ label: "سنگل", price: 350 }] },
       { name: "عریبک سویٹس نان", desc: "", prices: [{ label: "سنگل", price: 290 }] },
@@ -493,6 +770,7 @@ const MENU_DATA = [
   },
   {
     category: "سلاد Lover",
+    icon: "🥗",
     items: [
       { name: "SP رسوئی سلاد", desc: "", prices: [{ label: "فل", price: 800 }] },
       { name: "رشین سلاد", desc: "", prices: [{ label: "فل", price: 700 }] },
@@ -503,6 +781,7 @@ const MENU_DATA = [
   },
   {
     category: "اشرف المشروبات",
+    icon: "☕",
     items: [
       { name: "SP رسوئی کھوئے والی چائے", desc: "", prices: [{ label: "کپ", price: 120 }] },
       { name: "کڑک چائے", desc: "", prices: [{ label: "کپ", price: 100 }] },
@@ -518,6 +797,7 @@ const MENU_DATA = [
   },
   {
     category: "سویٹس Lover",
+    icon: "🍮",
     items: [
       { name: "گلاب جامن (سنگل)", desc: "", prices: [{ label: "سنگل", price: 50 }] },
       { name: "SP رسوئی دال حلوہ (250 گرام)", desc: "", prices: [{ label: "250 گرام", price: 200 }] },
@@ -531,18 +811,13 @@ let selectedCategory = "All";
 let cart = [];
 let customerLocationUrl = "";
 
-function updateWaLinks() {
-  const href = `https://wa.me/${WA_NUMBER}`;
-  document.getElementById("headerWaLink").href = href;
-  document.getElementById("barWaLink").href = href;
-}
-
 function renderCategories() {
   const bar = document.getElementById("catBar");
-  const cats = ["All", ...MENU_DATA.map(c => c.category)];
-  bar.innerHTML = cats.map(c =>
-    `<button class="cat-btn ${selectedCategory === c ? "active" : ""}" onclick="selectCat('${c.replace(/'/g, "\\'")}')">${c === "All" ? "تمام مینو" : c}</button>`
+  const allBtn = `<button class="cat-btn ${selectedCategory === "All" ? "active" : ""}" onclick="selectCat('All')">✨ تمام مینو</button>`;
+  const catBtns = MENU_DATA.map(c =>
+    `<button class="cat-btn ${selectedCategory === c.category ? "active" : ""}" onclick="selectCat('${c.category.replace(/'/g, "\\'")}')">${c.icon} ${c.category}</button>`
   ).join("");
+  bar.innerHTML = allBtn + catBtns;
 }
 
 function selectCat(cat) {
@@ -563,16 +838,26 @@ function renderMenu() {
     );
     if (!filtered.length) return;
 
-    html += `<div class="section-title"><span>${group.category}</span><span>${filtered.length} آئٹمز</span></div><div class="grid">`;
+    html += `
+      <div class="section-header">
+        <div class="section-title"><span>${group.icon}</span><span>${group.category}</span></div>
+        <span class="section-count">${filtered.length} آئٹمز</span>
+      </div>
+      <div class="grid">`;
+
     filtered.forEach(it => {
       const btns = it.prices.map(p =>
-        `<button class="add-btn" onclick="addToCart('${it.name.replace(/'/g, "\\'")}', '${p.label}', ${p.price})">${p.label}: Rs. ${p.price}</button>`
+        `<button class="add-btn" onclick="addToCart('${it.name.replace(/'/g, "\\'")}', '${p.label}', ${p.price})">➕ ${p.label}: Rs. ${p.price}</button>`
       ).join("");
+
       html += `
         <div class="item-card">
-          <div>
-            <div class="item-name">${it.name}</div>
-            ${it.desc ? `<div class="item-desc">${it.desc}</div>` : ""}
+          <div class="item-top">
+            <div class="dish-badge">${group.icon}</div>
+            <div>
+              <div class="item-name">${it.name}</div>
+              ${it.desc ? `<div class="item-desc">${it.desc}</div>` : ""}
+            </div>
           </div>
           <div class="price-row">${btns}</div>
         </div>`;
@@ -580,7 +865,7 @@ function renderMenu() {
     html += `</div>`;
   });
 
-  container.innerHTML = html || `<p style="text-align:center; padding:30px;">کوئی ڈش نہیں ملی۔</p>`;
+  container.innerHTML = html || `<p style="text-align:center; padding:40px; color:#57534e;">🔍 کوئی ڈش نہیں ملی، کوئی دوسرا نام لکھ کر تلاش کریں۔</p>`;
 }
 
 function addToCart(name, label, price) {
@@ -626,6 +911,14 @@ function closeCart() {
   document.getElementById("cartModal").classList.remove("open");
 }
 
+function openQrModal() {
+  document.getElementById("qrModal").classList.add("open");
+}
+
+function closeQrModal() {
+  document.getElementById("qrModal").classList.remove("open");
+}
+
 function fetchLocation() {
   const statusEl = document.getElementById("locStatus");
   if (!navigator.geolocation) {
@@ -650,7 +943,7 @@ function fetchLocation() {
 function renderCartModal() {
   const list = document.getElementById("cartItemsList");
   if (!cart.length) {
-    list.innerHTML = `<p style="padding:14px 0; color:#666;">آپ کی کارٹ خالی ہے۔</p>`;
+    list.innerHTML = `<p style="padding:16px 0; color:#666; text-align:center;">آپ کی کارٹ ابھی خالی ہے۔</p>`;
   } else {
     list.innerHTML = cart.map((item, i) => `
       <div class="cart-line">
@@ -660,7 +953,7 @@ function renderCartModal() {
         </div>
         <div class="qty-controls">
           <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
-          <span>${item.qty}</span>
+          <span><strong>${item.qty}</strong></span>
           <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
         </div>
       </div>`).join("");
@@ -692,7 +985,6 @@ function sendWhatsAppOrder() {
 }
 
 document.getElementById("searchInput").addEventListener("input", renderMenu);
-updateWaLinks();
 renderCategories();
 renderMenu();
 updateBar();
