@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>رسوئی - RASOI Restaurant & Cafe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fdfbf7;
@@ -15,12 +13,10 @@
       --primary-dark: #2c0736;
       --gold: #eab308;
       --gold-light: #fef9c3;
-      --gold-dark: #b45309;
       --text: #1c1917;
       --muted: #57534e;
       --border: #ede8df;
       --wa: #16a34a;
-      --wa-hover: #15803d;
       --shadow-sm: 0 4px 12px rgba(44, 7, 54, 0.05);
       --shadow-md: 0 10px 25px rgba(44, 7, 54, 0.10);
     }
@@ -28,18 +24,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(#e7dec8 0.7px, transparent 0.7px);
-      background-size: 18px 18px;
       color: var(--text);
       line-height: 1.65;
       padding-bottom: 100px;
-    }
-
-    .urdu-title {
-      font-family: "Noto Nastaliq Urdu", serif;
-      line-height: 1.9;
     }
 
     .ltr-num {
@@ -48,13 +37,11 @@
       display: inline-block;
     }
 
-    /* Hero Header */
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #6b1d80 100%);
       color: #fff;
       padding: 28px 16px 34px;
       text-align: center;
-      position: relative;
       border-bottom: 5px solid var(--gold);
       box-shadow: var(--shadow-md);
     }
@@ -74,9 +61,8 @@
     }
 
     header h1 {
-      font-size: 2.3rem;
+      font-size: 2.25rem;
       color: var(--gold);
-      letter-spacing: 0.5px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
 
@@ -84,7 +70,6 @@
       font-size: 1.02rem;
       color: #f5f3ff;
       margin-top: 2px;
-      opacity: 0.95;
     }
 
     header .ceo {
@@ -112,24 +97,16 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
     }
 
     .pill-wa { background: var(--wa); color: #fff; }
     .pill-qr { background: var(--gold); color: #1c1917; }
 
-    /* Sticky Top Toolbar */
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(253, 251, 247, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(253, 251, 247, 0.97);
       border-bottom: 1px solid var(--border);
       padding: 10px 0 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
@@ -166,12 +143,6 @@
       border-radius: 12px;
       font-size: 0.96rem;
       background: #fff;
-      transition: border-color 0.2s;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--primary);
     }
 
     .cat-bar-wrap {
@@ -198,7 +169,6 @@
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
     }
 
     .scroll-arrow:hover {
@@ -232,22 +202,14 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .cat-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
     }
 
     .cat-btn.active {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 4px 10px rgba(74, 18, 89, 0.25);
     }
 
-    /* Menu Sections & Cards */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -255,7 +217,7 @@
     }
 
     .section-header {
-      margin: 26px 0 14px;
+      margin: 24px 0 14px;
       padding: 10px 16px;
       background: linear-gradient(90deg, rgba(234,179,8,0.14), rgba(74,18,89,0.08));
       border-right: 5px solid var(--primary);
@@ -266,7 +228,7 @@
     }
 
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--primary-dark);
       display: flex;
@@ -300,13 +262,6 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .item-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: #d6c5a9;
     }
 
     .item-top {
@@ -339,7 +294,6 @@
       font-size: 0.84rem;
       color: var(--muted);
       margin-top: 4px;
-      line-height: 1.5;
     }
 
     .price-row {
@@ -360,19 +314,10 @@
       font-weight: 800;
       cursor: pointer;
       font-size: 0.86rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: all 0.15s ease;
     }
 
-    .add-btn:hover {
-      background: var(--gold);
-      transform: scale(1.02);
-    }
+    .add-btn:hover { background: var(--gold); }
 
-    /* Floating Bottom Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 12px;
@@ -415,13 +360,11 @@
     .btn-success { background: var(--wa); color: #fff; }
     .btn-loc { background: #1d4ed8; color: #fff; padding: 8px 13px; font-size: 0.85rem; margin-top: 7px; }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(20, 6, 26, 0.65);
-      backdrop-filter: blur(4px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -439,7 +382,6 @@
       overflow-y: auto;
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
       border-top: 5px solid var(--gold);
     }
 
@@ -502,10 +444,7 @@
       color: var(--primary-dark);
     }
 
-    .qr-box {
-      text-align: center;
-      padding: 14px 6px;
-    }
+    .qr-box { text-align: center; padding: 14px 6px; }
     .qr-box img {
       width: 220px;
       height: 220px;
@@ -520,7 +459,7 @@
 
 <header>
   <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
-  <h1 class="urdu-title">رسوئی — RASOI</h1>
+  <h1>رسوئی — RASOI</h1>
   <div class="sub">Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
   <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
   <div class="header-actions">
@@ -528,7 +467,7 @@
       <span>💬 واٹس ایپ رابطہ:</span>
       <span class="ltr-num">0337-7292931</span>
     </a>
-    <button class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
+    <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
   </div>
 </header>
 
@@ -538,7 +477,7 @@
       <span>🔍</span>
       <input id="searchInput" class="search-box" type="text" placeholder="اپنی پسندیدہ ڈش تلاش کریں (کڑاہی، بریانی، سجی، نان، چائے)..." />
     </div>
-    <button class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
+    <button type="button" class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
   </div>
   <div class="cat-bar-wrap">
     <button type="button" class="scroll-arrow" onclick="scrollCats(-260)" title="آگے بڑھیں">→</button>
@@ -554,15 +493,14 @@
     <span>🛍️</span>
     <div><strong id="barItems">0 آئٹمز</strong> • کل بل: <strong id="barTotal">Rs. 0</strong></div>
   </div>
-  <button class="btn btn-accent" onclick="openCart()">آرڈر مکمل کریں ←</button>
+  <button type="button" class="btn btn-accent" onclick="openCart()">آرڈر مکمل کریں ←</button>
 </div>
 
-<!-- Order Cart Modal -->
 <div class="modal-backdrop" id="cartModal">
   <div class="modal">
     <div class="modal-head">
       <h2>🛒 آپ کا آرڈر</h2>
-      <button class="btn" onclick="closeCart()">✕</button>
+      <button type="button" class="btn" onclick="closeCart()">✕</button>
     </div>
     <div id="cartItemsList"></div>
     <div class="field">
@@ -583,18 +521,17 @@
       <div class="total-line"><span>ٹوٹل بل:</span><span id="grandTotalText">Rs. 0</span></div>
     </div>
     <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-      <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="sendWhatsAppOrder()">💬 واٹس ایپ پر آرڈر بھیجیں</button>
-      <button class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">🗑️ خالی کریں</button>
+      <button type="button" class="btn btn-success" style="flex:1; justify-content:center;" onclick="sendWhatsAppOrder()">💬 واٹس ایپ پر آرڈر بھیجیں</button>
+      <button type="button" class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">🗑️ خالی کریں</button>
     </div>
   </div>
 </div>
 
-<!-- Direct QR Modal -->
 <div class="modal-backdrop" id="qrModal">
   <div class="modal">
     <div class="modal-head">
       <h2>📲 رسوئی مینو QR کوڈ</h2>
-      <button class="btn" onclick="closeQrModal()">✕</button>
+      <button type="button" class="btn" onclick="closeQrModal()">✕</button>
     </div>
     <div class="qr-box">
       <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmwumair17-hub.github.io%2Frasoi%2F" alt="Rasoi Menu QR Code" />
@@ -613,65 +550,4 @@ const MENU_DATA = [
     icon: "🍱",
     items: [
       { name: "SP رسوئی سمال کچن پلیٹر", desc: "چکن ہری مرچ، دال ہانڈی، ہاف ویجی ٹیبل رائس، 3 پر ہیڈ، 3 کھیر، 100 گرام کھویا برفی، 1 لیٹر کوک", prices: [{ label: "پلیٹر", price: 1999 }] },
-      { name: "SP رسوئی پلیٹر", desc: "1/2 کلو SP رسوئی چکن کڑاہی، ہاف SP رسوئی بیف پلاؤ، (4P) تکہ بوٹی، (4P) ملائی بوٹی، (4P) گرین بوٹی، 3 ریشمی کباب، 1 لیگ پیس، 4 پر ہیڈ، 4 گرم گلاب جامن، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 2799 }] },
-      { name: "اسپیشل رسوئی کباب پلیٹر", desc: "2 بیف کباب، 2 ریشمی کباب، 2 ترکش کباب، 2 کباب مصالحہ، ہاف پلین رائس، 1 تندوری پراٹھا", prices: [{ label: "پلیٹر", price: 1999 }] },
-      { name: "SP رسوئی مکس باربی کیو پلیٹر", desc: "(8P) تکہ بوٹی، (8P) ملائی بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، ہاف ویجی ٹیبل رائس، 2 نان", prices: [{ label: "پلیٹر", price: 1999 }] },
-      { name: "SP رسوئی مکس باربی کیو فیملی پلیٹر", desc: "چکن کڑاہی، 3 قلمی تکہ، (8P) تکہ بوٹی، (8P) ملائی بوٹی، (8P) اچاری بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، (2P) گولہ کباب، ہاف بیف پلاؤ، 4 نان، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 3999 }] }
-    ]
-  },
-  {
-    category: "سجی، کُنّہ اور اسپیشل",
-    icon: "👑",
-    items: [
-      { name: "اسپیشل مٹن کھڈا سجی", desc: "Per KG", prices: [{ label: "Per KG", price: 3600 }] },
-      { name: "اسپیشل چکن سجی", desc: "Full Charga", prices: [{ label: "Full Charga", price: 1800 }] },
-      { name: "دیسی مرغ بٹ کڑاہی", desc: "Per KG", prices: [{ label: "Per KG", price: 3200 }] },
-      { name: "اسپیشل بٹیر کڑاہی", desc: "8 PC", prices: [{ label: "8 PC", price: 2000 }] },
-      { name: "SP رسوئی مٹن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
-      { name: "مٹن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
-      { name: "مٹن کُنّہ روش", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1500 }] },
-      { name: "SP رسوئی بیف کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
-      { name: "بیف سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
-      { name: "SP رسوئی چکن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
-      { name: "چکن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
-      { name: "مٹن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1800 }] },
-      { name: "بیف بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1200 }] },
-      { name: "چکن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1000 }] },
-      { name: "مٹن دم پخت", desc: "آرڈر ٹائم 3 گھنٹے", prices: [{ label: "فل", price: 4200 }] },
-      { name: "چکن دم پخت", desc: "", prices: [{ label: "فل", price: 2200 }] }
-    ]
-  },
-  {
-    category: "باربی کیو Lover",
-    icon: "🔥",
-    items: [
-      { name: "تکہ بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
-      { name: "قلمی تکہ (4P)", desc: "", prices: [{ label: "4P", price: 800 }] },
-      { name: "ملائی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1200 }] },
-      { name: "افغانی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
-      { name: "چکن اچاری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
-      { name: "کستوری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
-      { name: "گرین بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
-      { name: "ترکش بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1400 }] },
-      { name: "چشتو بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
-      { name: "چکن نمکین تکہ بوٹی (فی کلو)", desc: "", prices: [{ label: "فی کلو", price: 1600 }] },
-      { name: "لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 350 }] },
-      { name: "چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 450 }] },
-      { name: "چکن کباب (6P)", desc: "", prices: [{ label: "6P", price: 900 }] },
-      { name: "ریشمی کباب (6P)", desc: "", prices: [{ label: "6P", price: 1000 }] },
-      { name: "ترکش کباب (6P)", desc: "", prices: [{ label: "6P", price: 1600 }] },
-      { name: "گولہ کباب (4P)", desc: "", prices: [{ label: "4P", price: 650 }] },
-      { name: "بیف کباب", desc: "", prices: [{ label: "فل", price: 1200 }] },
-      { name: "گرل فش", desc: "", prices: [{ label: "فل", price: 1600 }] },
-      { name: "افغانی گرل فش", desc: "", prices: [{ label: "فل", price: 1700 }] }
-    ]
-  },
-  {
-    category: "مٹن Lover",
-    icon: "🍖",
-    items: [
-      { name: "SP رسوئی مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن پشاوری", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
-      { name: "مٹن مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price
+      { name: "SP رسوئی پلیٹر", desc: "1/2 کلو SP رسوئی چکن کڑاہی، ہاف SP رسوئی بیف پلاؤ، (4P) تکہ بوٹی، (4P) ملائی بوٹی، (4P) گرین بوٹی، 3 ریشمی کباب، 1 لیگ پیس،
