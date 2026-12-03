@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>رسوئی - RASOI Restaurant & Cafe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fffdf5;
@@ -26,10 +23,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--jamni-dark);
-      line-height: 1.85;
+      line-height: 1.65;
       padding-bottom: 100px;
     }
 
@@ -37,13 +34,12 @@
       unicode-bidi: isolate;
       direction: ltr;
       display: inline-block;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
     header {
       background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
-      color: #0b0b0b;
-      padding: 24px 16px 28px;
+      color: var(--jamni-dark);
+      padding: 22px 16px 26px;
       text-align: center;
       border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
@@ -53,54 +49,47 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(11, 11, 11, 0.08);
-      border: 1.5px solid #0b0b0b;
-      color: #0b0b0b;
-      padding: 3px 14px;
+      background: rgba(74, 18, 89, 0.10);
+      border: 1.5px solid var(--jamni);
+      color: var(--jamni-dark);
+      padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      margin-bottom: 6px;
-      line-height: 1.4;
+      margin-bottom: 10px;
     }
 
-    .rasoi-banner-img {
+    .rasoi-hero-img {
       display: block;
-      max-width: min(680px, 100%);
-      max-height: 220px;
+      max-width: min(720px, 100%);
+      max-height: 240px;
       width: auto;
       height: auto;
-      margin: 6px auto 8px;
-      border-radius: 12px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
 
-    .rasoi-urdu-heading {
-      font-family: "Noto Nastaliq Urdu", "Aref Ruqaa", "Traditional Arabic", "Urdu Typesetting", "Nafees Nastaleeq", serif;
-      font-size: clamp(3rem, 9vw, 4.8rem);
-      font-weight: 700;
-      color: #090909;
-      line-height: 1.55;
-      letter-spacing: 0.02em;
-      transform: scaleX(1.08) skewX(-4deg);
-      display: inline-block;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    .rasoi-fallback-heading {
+      font-family: "Traditional Arabic", "Urdu Typesetting", "Nafees Nastaleeq", Georgia, serif;
+      font-size: clamp(2.8rem, 8vw, 4.3rem);
+      font-weight: 900;
+      color: var(--jamni-dark);
+      line-height: 1.45;
     }
 
     header .sub {
-      font-family: "Aref Ruqaa", Georgia, serif;
-      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
-      color: #090909;
-      font-weight: 700;
-      margin-top: 2px;
-      line-height: 1.4;
+      font-size: 1rem;
+      color: var(--jamni);
+      font-weight: 800;
+      margin-top: 4px;
     }
 
     header .ceo {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-top: 8px;
-      color: #090909;
-      line-height: 1.6;
+      color: var(--jamni-dark);
     }
 
     .header-actions {
@@ -115,14 +104,13 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      line-height: 1.4;
     }
 
     .pill-wa { background: var(--wa); color: #fff; }
@@ -164,14 +152,13 @@
 
     .search-box {
       width: 100%;
-      padding: 9px 38px 9px 14px;
+      padding: 10px 38px 10px 14px;
       border: 2px solid #e5d49f;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       background: #fff;
       color: var(--jamni-dark);
       font-weight: 600;
-      font-family: inherit;
     }
 
     .search-box:focus {
@@ -193,17 +180,16 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 13px;
+      padding: 7px 13px;
       border-radius: 12px;
       border: 2px solid var(--jamni);
       background: linear-gradient(135deg, #fef9c3, #fde047);
       color: var(--jamni-dark);
       font-weight: 900;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-      font-family: inherit;
     }
 
     .cat-nav-btn:hover {
@@ -234,16 +220,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 15px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1.5px solid #e5d49f;
       background: #fff;
       color: var(--jamni-dark);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.15s ease;
-      font-family: inherit;
     }
 
     .cat-btn:hover {
@@ -276,22 +261,21 @@
     }
 
     .section-title {
-      font-size: 1.15rem;
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--jamni-dark);
       display: flex;
       align-items: center;
       gap: 9px;
-      line-height: 1.5;
     }
 
     .section-count {
       background: #fff;
       color: var(--jamni);
       border: 1.5px solid var(--jamni);
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
     }
 
@@ -334,24 +318,23 @@
     }
 
     .item-name {
-      font-size: 1rem;
+      font-size: 1.06rem;
       font-weight: 900;
       color: var(--jamni-dark);
-      line-height: 1.65;
+      line-height: 1.4;
     }
 
     .item-desc {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 4px;
-      line-height: 1.6;
     }
 
     .price-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 8px;
+      padding-top: 6px;
       border-top: 1px dashed #e5d49f;
     }
 
@@ -360,13 +343,11 @@
       background: var(--gold-light);
       border: 1.5px solid #ca8a04;
       color: var(--jamni-dark);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
       font-weight: 900;
       cursor: pointer;
-      font-size: 0.82rem;
-      font-family: inherit;
-      line-height: 1.5;
+      font-size: 0.86rem;
     }
 
     .add-btn:hover {
@@ -397,29 +378,26 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--jamni-dark);
-      line-height: 1.5;
     }
 
     .btn {
-      padding: 8px 16px;
+      padding: 9px 16px;
       border: none;
       border-radius: 10px;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: inherit;
-      line-height: 1.4;
     }
 
     .btn-accent { background: var(--jamni-dark); color: #fde047; }
     .btn-success { background: var(--wa); color: #fff; }
-    .btn-loc { background: var(--jamni); color: #fde047; padding: 7px 13px; font-size: 0.82rem; margin-top: 7px; }
+    .btn-loc { background: var(--jamni); color: #fde047; padding: 8px 13px; font-size: 0.85rem; margin-top: 7px; }
 
     .modal-backdrop {
       display: none;
@@ -455,7 +433,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .modal h2 { color: var(--jamni-dark); font-size: 1.15rem; font-weight: 900; line-height: 1.5; }
+    .modal h2 { color: var(--jamni-dark); font-size: 1.2rem; font-weight: 900; }
 
     .cart-line {
       display: flex;
@@ -479,18 +457,17 @@
     }
 
     .field { margin-top: 11px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 800; margin-bottom: 4px; color: var(--jamni-dark); line-height: 1.5; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; color: var(--jamni-dark); }
     .field input {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--jamni-dark);
-      font-family: inherit;
     }
 
-    .loc-status { font-size: 0.8rem; color: var(--muted); margin-top: 5px; word-break: break-all; line-height: 1.6; }
+    .loc-status { font-size: 0.82rem; color: var(--muted); margin-top: 5px; word-break: break-all; }
 
     .summary-box {
       background: #fefce8;
@@ -503,10 +480,9 @@
     .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--jamni-dark);
-      line-height: 1.5;
     }
 
     .qr-box { text-align: center; padding: 14px 6px; }
@@ -524,10 +500,7 @@
 
 <header>
   <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
-  <div id="headerBrandText">
-    <h1 class="rasoi-urdu-heading">رسوئی</h1>
-    <div class="sub">Restaurant &amp; cafe • RASOI</div>
-  </div>
+  <div id="heroSlot"></div>
   <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
   <div class="header-actions">
     <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
@@ -610,6 +583,41 @@
 
 <script>
 const WA_NUMBER = "923377292931";
+const HERO_CANDIDATES = [
+  "a51aa1a2-170f-490c-aa5c-e85af408d0bb_2.jpg",
+  "a51aa1a2-170f-490c-aa5c-e85af408d0bb.jpg",
+  "rasoi-banner.jpg",
+  "banner.jpg"
+];
+
+function mountHeroBrand() {
+  const slot = document.getElementById("heroSlot");
+  if (!slot) return;
+  let i = 0;
+
+  function showFallbackText() {
+    slot.innerHTML =
+      '<h1 class="rasoi-fallback-heading">رسوئی</h1>' +
+      '<div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>';
+  }
+
+  function tryImg() {
+    if (i >= HERO_CANDIDATES.length) {
+      showFallbackText();
+      return;
+    }
+    const img = document.createElement("img");
+    img.className = "rasoi-hero-img";
+    img.src = HERO_CANDIDATES[i];
+    img.alt = "رسوئی - RASOI Restaurant & cafe";
+    i += 1;
+    img.onerror = tryImg;
+    slot.innerHTML = "";
+    slot.appendChild(img);
+  }
+
+  tryImg();
+}
 
 const MENU_DATA = [
   {
@@ -640,67 +648,4 @@ const MENU_DATA = [
       { name: "چکن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
       { name: "مٹن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1800 }] },
       { name: "بیف بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1200 }] },
-      { name: "چکن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1000 }] },
-      { name: "مٹن دم پخت", desc: "آرڈر ٹائم 3 گھنٹے", prices: [{ label: "فل", price: 4200 }] },
-      { name: "چکن دم پخت", desc: "", prices: [{ label: "فل", price: 2200 }] }
-    ]
-  },
-  {
-    category: "باربی کیو Lover",
-    icon: "🔥",
-    items: [
-      { name: "تکہ بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
-      { name: "قلمی تکہ (4P)", desc: "", prices: [{ label: "4P", price: 800 }] },
-      { name: "ملائی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1200 }] },
-      { name: "افغانی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
-      { name: "چکن اچاری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
-      { name: "کستوری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
-      { name: "گرین بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
-      { name: "ترکش بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1400 }] },
-      { name: "چشتو بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
-      { name: "چکن نمکین تکہ بوٹی (فی کلو)", desc: "", prices: [{ label: "فی کلو", price: 1600 }] },
-      { name: "لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 350 }] },
-      { name: "چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 450 }] },
-      { name: "چکن کباب (6P)", desc: "", prices: [{ label: "6P", price: 900 }] },
-      { name: "ریشمی کباب (6P)", desc: "", prices: [{ label: "6P", price: 1000 }] },
-      { name: "ترکش کباب (6P)", desc: "", prices: [{ label: "6P", price: 1600 }] },
-      { name: "گولہ کباب (4P)", desc: "", prices: [{ label: "4P", price: 650 }] },
-      { name: "بیف کباب", desc: "", prices: [{ label: "فل", price: 1200 }] },
-      { name: "گرل فش", desc: "", prices: [{ label: "فل", price: 1600 }] },
-      { name: "افغانی گرل فش", desc: "", prices: [{ label: "فل", price: 1700 }] }
-    ]
-  },
-  {
-    category: "مٹن Lover",
-    icon: "🍖",
-    items: [
-      { name: "SP رسوئی مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن پشاوری", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
-      { name: "مٹن مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1750 }, { label: "فل", price: 3400 }] },
-      { name: "مٹن بلیک پیپر کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن نمکین کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن وائٹ کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن سلیمانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن شنواری", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
-      { name: "مٹن اچاری کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
-      { name: "مٹن افغانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
-      { name: "مٹن قورمہ", desc: "", prices: [{ label: "فل", price: 1000 }] }
-    ]
-  },
-  {
-    category: "بیف Lover",
-    icon: "🥩",
-    items: [
-      { name: "SP رسوئی بیف بون لیس", desc: "", prices: [{ label: "ہاف", price: 1250 }, { label: "فل", price: 2400 }] },
-      { name: "SP رسوئی بیف کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف افغانی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
-      { name: "بیف بلیک پیپر کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف نمکین کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف وائٹ کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
-      { name: "بیف شنواری", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
-      { name: "بیف
+      { name: "چکن بریانی کُنّہ /
