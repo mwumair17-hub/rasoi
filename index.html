@@ -72,7 +72,7 @@
     .top-banner-img {
       display: block;
       max-width: 100%;
-      max-height: 165px;
+      max-height: 170px;
       width: auto;
       height: auto;
       margin: 0 auto;
@@ -82,21 +82,11 @@
       background: #fff;
     }
 
-    .rasoi-urdu-heading {
-      font-family: "Noto Nastaliq Urdu", "Nafees Nastaleeq", "Traditional Arabic", "Urdu Typesetting", serif;
-      font-size: clamp(2.8rem, 8vw, 4.4rem);
-      font-weight: 700;
-      color: #0b0b0b;
-      line-height: 1.65;
-      letter-spacing: 0;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35);
-    }
-
     header .sub {
       font-size: 0.94rem;
       color: var(--jamni);
       font-weight: 800;
-      margin-top: 2px;
+      margin-top: 4px;
       line-height: 1.6;
     }
 
@@ -546,9 +536,10 @@
 <header>
   <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
 
-  <div class="top-banner-wrap" id="topPicSlot"></div>
+  <div class="top-banner-wrap">
+    <img id="headerPic" class="top-banner-img" src="rasoi-header" alt="رسوئی ہیڈر تصویر" />
+  </div>
 
-  <h1 class="rasoi-urdu-heading">رسوئی</h1>
   <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
 
   <div class="location-strip">
@@ -640,36 +631,25 @@
 <script>
 const WA_NUMBER = "923377292931";
 const HEADER_PIC_CANDIDATES = [
-  "rasoi-header.jpg",
+  "rasoi-header",
   "rasoi-header.png",
+  "rasoi-header.jpg",
   "rasoi-header.webp",
   "rasoi-header.jpeg",
-  "rasoi-header",
   "top.jpg"
 ];
 
-function mountTopPic() {
-  const slot = document.getElementById("topPicSlot");
-  if (!slot) return;
+function initHeaderPic() {
+  const img = document.getElementById("headerPic");
+  if (!img) return;
   let idx = 0;
 
   function tryNext() {
-    if (idx >= HEADER_PIC_CANDIDATES.length) {
-      slot.innerHTML = "";
-      return;
-    }
-    const src = HEADER_PIC_CANDIDATES[idx++];
-    const img = new Image();
-    img.className = "top-banner-img";
-    img.alt = "رسوئی ہیڈر تصویر";
-    img.onload = function() {
-      slot.innerHTML = "";
-      slot.appendChild(img);
-    };
-    img.onerror = tryNext;
-    img.src = src;
+    if (idx >= HEADER_PIC_CANDIDATES.length) return;
+    img.src = HEADER_PIC_CANDIDATES[idx++];
   }
 
+  img.onerror = tryNext;
   tryNext();
 }
 
@@ -1178,7 +1158,7 @@ function sendWhatsAppOrder() {
   window.open(url, "_blank");
 }
 
-mountTopPic();
+initHeaderPic();
 document.getElementById("searchInput").addEventListener("input", renderMenu);
 renderCategories();
 renderMenu();
