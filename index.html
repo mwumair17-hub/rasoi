@@ -43,7 +43,7 @@
     header {
       background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: var(--jamni-dark);
-      padding: 18px 16px 22px;
+      padding: 20px 16px 24px;
       text-align: center;
       border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
@@ -60,57 +60,41 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.4;
     }
 
-    .top-banner-wrap {
-      max-width: 760px;
-      margin: 0 auto 10px;
-    }
-
-    .top-banner-img {
+    .rasoi-hero-img {
       display: block;
-      max-width: 100%;
-      max-height: 170px;
+      max-width: min(760px, 100%);
+      max-height: 250px;
       width: auto;
       height: auto;
-      margin: 0 auto;
-      border-radius: 14px;
-      border: 2.5px solid var(--jamni);
-      box-shadow: 0 6px 16px rgba(44, 7, 54, 0.16);
-      background: #fff;
+      margin: 0 auto 8px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .rasoi-urdu-heading {
+      font-family: "Noto Nastaliq Urdu", "Traditional Arabic", "Urdu Typesetting", "Nafees Nastaleeq", serif;
+      font-size: clamp(2.8rem, 8vw, 4.4rem);
+      font-weight: 700;
+      color: #0b0b0b;
+      line-height: 1.55;
     }
 
     header .sub {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--jamni);
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 2px;
       line-height: 1.6;
-    }
-
-    .location-strip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 8px;
-      padding: 5px 16px;
-      border-radius: 999px;
-      background: var(--jamni-dark);
-      color: #fde047;
-      font-size: 0.85rem;
-      font-weight: 800;
-      border: 1.5px solid var(--jamni);
-      box-shadow: 0 4px 12px rgba(44, 7, 54, 0.16);
-      line-height: 1.5;
     }
 
     header .ceo {
       font-size: 0.86rem;
       font-weight: 800;
-      margin-top: 8px;
+      margin-top: 6px;
       color: var(--jamni-dark);
       line-height: 1.6;
     }
@@ -535,20 +519,11 @@
 
 <header>
   <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
-
-  <div class="top-banner-wrap">
-    <img id="headerPic" class="top-banner-img" src="rasoi-header" alt="رسوئی ہیڈر تصویر" />
+  <div id="heroSlot">
+    <h1 class="rasoi-urdu-heading">رسوئی</h1>
+    <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
   </div>
-
-  <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
-
-  <div class="location-strip">
-    <span>📍 پتہ:</span>
-    <span class="ltr-num">Layyah Road, Chowk Azam</span>
-  </div>
-
   <div class="ceo">CEO at Rasoi: Sufi Sadique &amp; Sons | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
-
   <div class="header-actions">
     <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
       <span>💬 واٹس ایپ رابطہ:</span>
@@ -630,27 +605,34 @@
 
 <script>
 const WA_NUMBER = "923377292931";
-const HEADER_PIC_CANDIDATES = [
-  "rasoi-header",
-  "rasoi-header.png",
+const HERO_CANDIDATES = [
   "rasoi-header.jpg",
+  "rasoi-header.png",
   "rasoi-header.webp",
   "rasoi-header.jpeg",
-  "top.jpg"
+  "rasoi-header",
+  "a51aa1a2-170f-490c-aa5c-e85af408d0bb.jpg",
+  "a51aa1a2-170f-490c-aa5c-e85af408d0bb_2.jpg"
 ];
 
-function initHeaderPic() {
-  const img = document.getElementById("headerPic");
-  if (!img) return;
-  let idx = 0;
+function mountHeroBrand() {
+  const slot = document.getElementById("heroSlot");
+  if (!slot) return;
+  let i = 0;
 
-  function tryNext() {
-    if (idx >= HEADER_PIC_CANDIDATES.length) return;
-    img.src = HEADER_PIC_CANDIDATES[idx++];
+  function tryImg() {
+    if (i >= HERO_CANDIDATES.length) return;
+    const probe = new Image();
+    const candidate = HERO_CANDIDATES[i];
+    i += 1;
+    probe.onload = function() {
+      slot.innerHTML = '<img class="rasoi-hero-img" src="' + candidate + '" alt="رسوئی - RASOI Restaurant & cafe" />';
+    };
+    probe.onerror = tryImg;
+    probe.src = candidate;
   }
 
-  img.onerror = tryNext;
-  tryNext();
+  tryImg();
 }
 
 const MENU_DATA = [
@@ -1158,7 +1140,7 @@ function sendWhatsAppOrder() {
   window.open(url, "_blank");
 }
 
-initHeaderPic();
+mountHeroBrand();
 document.getElementById("searchInput").addEventListener("input", renderMenu);
 renderCategories();
 renderMenu();
