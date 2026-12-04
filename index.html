@@ -60,25 +60,33 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       line-height: 1.4;
     }
 
-    .rasoi-special-title {
-      font-family: "Noto Nastaliq Urdu", "Nafees Nastaleeq", "Traditional Arabic", "Urdu Typesetting", serif;
-      font-size: clamp(3rem, 8.5vw, 4.7rem);
-      font-weight: 700;
-      color: #0b0b0b;
-      line-height: 1.65;
-      letter-spacing: 0;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+    .top-banner-wrap {
+      max-width: 760px;
+      margin: 0 auto 10px;
+    }
+
+    .top-banner-img {
+      display: block;
+      max-width: 100%;
+      max-height: 180px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 2.5px solid var(--jamni);
+      box-shadow: 0 6px 16px rgba(44, 7, 54, 0.16);
+      background: #fff;
     }
 
     header .sub {
       font-size: 0.94rem;
       color: var(--jamni);
       font-weight: 800;
-      margin-top: 2px;
+      margin-top: 4px;
       line-height: 1.6;
     }
 
@@ -528,7 +536,10 @@
 <header>
   <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
 
-  <h1 class="rasoi-special-title">رسوئی</h1>
+  <div class="top-banner-wrap">
+    <img class="top-banner-img" src="rasoi-header" alt="رسوئی" />
+  </div>
+
   <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
 
   <div class="location-strip">
@@ -536,7 +547,7 @@
     <span class="ltr-num">Layyah Road, Chowk Azam</span>
   </div>
 
-  <div class="address-line">Address: <span class="ltr-num">Layyah Road, Chowk Azam</span> | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
+  <div class="address-line"><span class="ltr-num">Layyah Road, Chowk Azam</span> | 📞 واٹس ایپ: <span class="ltr-num">0337-7292931</span></div>
 
   <div class="header-actions">
     <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
