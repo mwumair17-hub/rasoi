@@ -72,7 +72,7 @@
     .top-banner-img {
       display: block;
       max-width: 100%;
-      max-height: 155px;
+      max-height: 165px;
       width: auto;
       height: auto;
       margin: 0 auto;
@@ -639,22 +639,38 @@
 
 <script>
 const WA_NUMBER = "923377292931";
-const TOP_PIC_SRC = "top.jpg";
+const HEADER_PIC_CANDIDATES = [
+  "rasoi-header.jpg",
+  "rasoi-header.png",
+  "rasoi-header.webp",
+  "rasoi-header.jpeg",
+  "rasoi-header",
+  "top.jpg"
+];
 
 function mountTopPic() {
   const slot = document.getElementById("topPicSlot");
-  if (!slot || !TOP_PIC_SRC) return;
-  const img = new Image();
-  img.className = "top-banner-img";
-  img.alt = "رسوئی ہیڈر تصویر";
-  img.onload = function() {
-    slot.innerHTML = "";
-    slot.appendChild(img);
-  };
-  img.onerror = function() {
-    slot.innerHTML = "";
-  };
-  img.src = TOP_PIC_SRC;
+  if (!slot) return;
+  let idx = 0;
+
+  function tryNext() {
+    if (idx >= HEADER_PIC_CANDIDATES.length) {
+      slot.innerHTML = "";
+      return;
+    }
+    const src = HEADER_PIC_CANDIDATES[idx++];
+    const img = new Image();
+    img.className = "top-banner-img";
+    img.alt = "رسوئی ہیڈر تصویر";
+    img.onload = function() {
+      slot.innerHTML = "";
+      slot.appendChild(img);
+    };
+    img.onerror = tryNext;
+    img.src = src;
+  }
+
+  tryNext();
 }
 
 const MENU_DATA = [
