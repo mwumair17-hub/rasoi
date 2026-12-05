@@ -1076,7 +1076,11 @@ function renderMenu() {
         const addBtn = document.createElement("button");
         addBtn.type = "button";
         addBtn.className = "add-btn";
-        addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
+        if (String(p.label).trim() === String(p.price).trim()) {
+          addBtn.textContent = "➕ Rs. " + p.price;
+        } else {
+          addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
+        }
         addBtn.onclick = function() {
           addToCart(it.name, p.label, p.price);
         };
