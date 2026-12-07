@@ -613,7 +613,7 @@
   <div class="controls">
     <div class="search-wrap">
       <span>🔍</span>
-      <input id="searchInput" class="search-box" type="text" placeholder="اپنی پسندیدہ ڈش تلاش کریں (کڑاہی، بریانی، سجی، نان، چائے)..." />
+      <input id="searchInput" class="search-box" type="text" placeholder="ڈش تلاش کریں (اردو یا انگلش میں: karahi, biryani, naan, mutton, beef, chicken)..." />
     </div>
     <button type="button" class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
   </div>
@@ -972,6 +972,148 @@ const MENU_DATA = [
   }
 ];
 
+const ROMAN_MAP = {
+  "karahi": ["کڑاہی"],
+  "karhai": ["کڑاہی"],
+  "handi": ["ہانڈی"],
+  "mutton": ["مٹن"],
+  "beef": ["بیف"],
+  "chicken": ["چکن"],
+  "tikka": ["تکہ"],
+  "boti": ["بوٹی"],
+  "kabab": ["کباب"],
+  "kebab": ["کباب"],
+  "biryani": ["بریانی"],
+  "pulao": ["پلاؤ"],
+  "palao": ["پلاؤ"],
+  "rice": ["رائس"],
+  "naan": ["نان"],
+  "nan": ["نان"],
+  "roti": ["روٹی"],
+  "paratha": ["پراٹھا"],
+  "soup": ["سوپ"],
+  "salad": ["سلاد"],
+  "chai": ["چائے"],
+  "chae": ["چائے"],
+  "tea": ["چائے", "ٹی"],
+  "coffee": ["کافی"],
+  "sweet": ["سویٹس", "سویٹ"],
+  "sweets": ["سویٹس"],
+  "white": ["وائٹ"],
+  "black": ["بلیک"],
+  "pepper": ["پیپر"],
+  "namkeen": ["نمکین"],
+  "achari": ["اچاری"],
+  "afghani": ["افغانی"],
+  "afgani": ["افغانی"],
+  "peshawari": ["پشاوری"],
+  "makhni": ["مکھنی"],
+  "makhani": ["مکھنی"],
+  "sulemani": ["سلیمانی"],
+  "shinwari": ["شنواری"],
+  "qorma": ["قورمہ"],
+  "korma": ["قورمہ"],
+  "qeema": ["قیمہ"],
+  "keema": ["قیمہ"],
+  "kunnah": ["کُنّہ"],
+  "kunna": ["کُنّہ"],
+  "sajji": ["سجی"],
+  "platter": ["پلیٹر"],
+  "platters": ["پلیٹرز"],
+  "dal": ["دال"],
+  "daal": ["دال"],
+  "mash": ["ماش"],
+  "chana": ["چنا"],
+  "channa": ["چنا"],
+  "sabzi": ["سبزی"],
+  "vegetable": ["ویجی ٹیبل"],
+  "cheese": ["چیز"],
+  "chees": ["چیز"],
+  "garlic": ["گارلک"],
+  "roghni": ["روغنی"],
+  "rogni": ["روغنی"],
+  "sada": ["سادہ"],
+  "kalwanji": ["کلونجی"],
+  "kalonji": ["کلونجی"],
+  "khamiri": ["خمیری"],
+  "gulab": ["گلاب"],
+  "jamun": ["جامن"],
+  "jamin": ["جامن"],
+  "rasmalai": ["رس ملائی"],
+  "rusmalai": ["رس ملائی"],
+  "barfi": ["برفی"],
+  "halwa": ["حلوہ"],
+  "khoya": ["کھوئے", "کھویا"],
+  "malai": ["ملائی"],
+  "green": ["گرین"],
+  "turkish": ["ترکش"],
+  "gola": ["گولہ"],
+  "fish": ["فش"],
+  "grill": ["گرل"],
+  "chinese": ["چائنیز"],
+  "manchurian": ["منچورین"],
+  "shashlik": ["شاسلک"],
+  "chowmein": ["چومین"],
+  "dhaka": ["ڈھاکہ"],
+  "hari": ["ہری"],
+  "mirch": ["مرچ"],
+  "jalfrezi": ["جل فریزی"],
+  "ginger": ["جنجر"],
+  "mughlai": ["مغلائی"],
+  "madarasi": ["مدراسی"],
+  "karak": ["کڑک"],
+  "gur": ["گُڑ"],
+  "chocolate": ["چاکلیٹ"],
+  "kashmiri": ["کشمیری"],
+  "milk": ["ملک"],
+  "russian": ["رشین"],
+  "kachumar": ["کچومر"],
+  "fresh": ["فریش"],
+  "dum": ["دم"],
+  "pukht": ["پخت"],
+  "sp": ["sp"]
+};
+
+function expandSearchTerms(rawQuery) {
+  const clean = rawQuery.trim().toLowerCase();
+  if (!clean) return [];
+  const words = clean.split(/\s+/).filter(Boolean);
+  const terms = new Set([clean]);
+
+  words.forEach(function(w) {
+    terms.add(w);
+    if (ROMAN_MAP[w]) {
+      ROMAN_MAP[w].forEach(function(ur) {
+        terms.add(ur.toLowerCase());
+      });
+    }
+    Object.keys(ROMAN_MAP).forEach(function(key) {
+      if (key.startsWith(w) || w.startsWith(key)) {
+        ROMAN_MAP[key].forEach(function(ur) {
+          terms.add(ur.toLowerCase());
+        });
+      }
+    });
+  });
+
+  return Array.from(terms);
+}
+
+function matchesSearch(it, categoryName, rawQuery) {
+  if (!rawQuery) return true;
+  const terms = expandSearchTerms(rawQuery);
+  const haystack = [
+    it.name || "",
+    it.desc || "",
+    it.img || "",
+    categoryName || ""
+  ].join(" ").toLowerCase();
+
+  return terms.some(function(t) {
+    return haystack.includes(t);
+  });
+}
+
 let selectedCategory = "All";
 let expandedCategories = {};
 let cart = [];
@@ -1020,17 +1162,14 @@ function renderMenu() {
   const input = document.getElementById("searchInput");
   const container = document.getElementById("menuContainer");
   if (!container) return;
-  const q = input ? input.value.trim().toLowerCase() : "";
+  const q = input ? input.value.trim() : "";
   container.innerHTML = "";
   let matchedAny = false;
 
   MENU_DATA.forEach(function(group) {
     if (selectedCategory !== "All" && selectedCategory !== group.category) return;
     const filtered = group.items.filter(function(it) {
-      return !q ||
-        it.name.toLowerCase().includes(q) ||
-        (it.desc && it.desc.toLowerCase().includes(q)) ||
-        group.category.toLowerCase().includes(q);
+      return matchesSearch(it, group.category, q);
     });
     if (!filtered.length) return;
     matchedAny = true;
@@ -1152,7 +1291,7 @@ function renderMenu() {
     emptyMsg.style.textAlign = "center";
     emptyMsg.style.padding = "40px";
     emptyMsg.style.color = "#4a1259";
-    emptyMsg.textContent = "🔍 کوئی ڈش نہیں ملی، کوئی دوسرا نام لکھ کر تلاش کریں۔";
+    emptyMsg.textContent = "🔍 کوئی ڈش نہیں ملی، اردو یا انگلش میں کوئی اور نام لکھ کر تلاش کریں۔";
     container.appendChild(emptyMsg);
   }
 }
