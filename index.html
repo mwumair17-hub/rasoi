@@ -438,6 +438,50 @@
       border-color: var(--jamni);
     }
 
+    .card-undo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .undo-btn {
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-family: inherit;
+      line-height: 1.4;
+      transition: background 0.15s ease;
+    }
+
+    .undo-btn:hover {
+      background: #fee2e2;
+    }
+
+    .remove-item-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-item-btn:hover {
+      background: #fee2e2;
+    }
+
     .cart-bar {
       position: fixed;
       bottom: 12px;
@@ -530,7 +574,7 @@
       gap: 8px;
     }
 
-    .qty-controls { display: flex; align-items: center; gap: 7px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 28px;
       height: 28px;
@@ -1158,6 +1202,54 @@ function renderCategories() {
   });
 }
 
+function renderCardUndoRow(itemName, undoContainer) {
+  if (!undoContainer) return;
+  const matching = cart.filter(function(c) { return c.name === itemName && c.qty > 0; });
+  if (!matching.length) {
+    undoContainer.innerHTML = "";
+    undoContainer.style.display = "none";
+    return;
+  }
+  undoContainer.style.display = "flex";
+  undoContainer.innerHTML = matching.map(function(m) {
+    const safeKey = encodeURIComponent(m.key);
+    return (
+      '<button type="button" class="undo-btn" onclick="undoCartKey(\'' + safeKey + '\')">' +
+        "➖ " + m.label + " (" + m.qty + ") واپس لیں" +
+      "</button>"
+    );
+  }).join("");
+}
+
+function refreshAllCardUndoRows() {
+  const rows = document.querySelectorAll("[data-undo-for]");
+  rows.forEach(function(el) {
+    const dishName = decodeURIComponent(el.getAttribute("data-undo-for") || "");
+    renderCardUndoRow(dishName, el);
+  });
+}
+
+function undoCartKey(encodedKey) {
+  const key = decodeURIComponent(encodedKey);
+  const idx = cart.findIndex(function(x) { return x.key === key; });
+  if (idx === -1) return;
+  cart[idx].qty -= 1;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateBar();
+  refreshAllCardUndoRows();
+  if (document.getElementById("cartModal").classList.contains("open")) {
+    renderCartModal();
+  }
+}
+
+function removeCartIdx(idx) {
+  if (!cart[idx]) return;
+  cart.splice(idx, 1);
+  updateBar();
+  refreshAllCardUndoRows();
+  renderCartModal();
+}
+
 function renderMenu() {
   const input = document.getElementById("searchInput");
   const container = document.getElementById("menuContainer");
@@ -1243,8 +1335,14 @@ function renderMenu() {
       top.appendChild(info);
       card.appendChild(top);
 
+      const actionWrap = document.createElement("div");
+
       const priceRow = document.createElement("div");
       priceRow.className = "price-row";
+
+      const undoRow = document.createElement("div");
+      undoRow.className = "card-undo-row";
+      undoRow.setAttribute("data-undo-for", encodeURIComponent(it.name));
 
       it.prices.forEach(function(p) {
         const addBtn = document.createElement("button");
@@ -1257,11 +1355,16 @@ function renderMenu() {
         }
         addBtn.onclick = function() {
           addToCart(it.name, p.label, p.price);
+          renderCardUndoRow(it.name, undoRow);
         };
         priceRow.appendChild(addBtn);
       });
 
-      card.appendChild(priceRow);
+      actionWrap.appendChild(priceRow);
+      actionWrap.appendChild(undoRow);
+      renderCardUndoRow(it.name, undoRow);
+
+      card.appendChild(actionWrap);
       grid.appendChild(card);
     });
 
@@ -1309,12 +1412,14 @@ function changeQty(idx, delta) {
   cart[idx].qty += delta;
   if (cart[idx].qty <= 0) cart.splice(idx, 1);
   updateBar();
+  refreshAllCardUndoRows();
   renderCartModal();
 }
 
 function clearCart() {
   cart = [];
   updateBar();
+  refreshAllCardUndoRows();
   renderCartModal();
 }
 
@@ -1382,9 +1487,10 @@ function renderCartModal() {
             "<small>Rs. " + item.price + " × " + item.qty + " = Rs. " + (item.price * item.qty) + "</small>" +
           "</div>" +
           '<div class="qty-controls">' +
-            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
+            '<button type="button" class="qty-btn" title="تعداد کم کریں" onclick="changeQty(' + i + ', -1)">-</button>' +
             "<span><strong>" + item.qty + "</strong></span>" +
-            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+            '<button type="button" class="qty-btn" title="تعداد بڑھائیں" onclick="changeQty(' + i + ', 1)">+</button>' +
+            '<button type="button" class="remove-item-btn" title="آئٹم ہٹائیں" onclick="removeCartIdx(' + i + ')">✕</button>' +
           "</div>" +
         "</div>"
       );
