@@ -992,27 +992,191 @@ const MENU_DATA = [
     category: "باربی کیو Lover",
     icon: "🔥",
     items: [
-      { name: "تکہ بوٹی (24P)", desc: "", img: "tikkaboti.jpg", prices: [{ label: "24P", price: 1000 }] },
-      { name: "قلمی تکہ (4P)", desc: "", img: "qalmitikka.png", prices: [{ label: "4P", price: 800 }] },
-      { name: "ملائی بوٹی (24P)", desc: "", img: "malaiboti.jpg", prices: [{ label: "24P", price: 1200 }] },
-      { name: "افغانی بوٹی (24P)", desc: "", img: "afganiboti.jpg", prices: [{ label: "24P", price: 1100 }] },
-      { name: "چکن اچاری بوٹی (24P)", desc: "", img: "chickenachariboti.jpg", prices: [{ label: "24P", price: 1000 }] },
-      { name: "کستوری بوٹی (24P)", desc: "", img: "kastoriboti.jpg", prices: [{ label: "24P", price: 1600 }] },
-      { name: "گرین بوٹی (24P)", desc: "", img: "greenboti.jpg", prices: [{ label: "24P", price: 1100 }] },
-      { name: "ترکش بوٹی (24P)", desc: "", img: "turkishboti.jpg", prices: [{ label: "24P", price: 1400 }] },
-      { name: "چشتو بوٹی (24P)", desc: "", img: "chushtoboti.jpg", prices: [{ label: "24P", price: 1600 }] },
-      { name: "چکن نمکین تکہ بوٹی (فی کلو)", desc: "", img: "chickennamkeentikkaboti.jpg", prices: [{ label: "فی کلو", price: 1600 }] },
-      { name: "لیگ پیس", desc: "", img: "legpiece.jpg", prices: [{ label: "سنگل", price: 350 }] },
-      { name: "چیسٹ پیس", desc: "", img: "chestpiece.jpg", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی لیگ پیس", desc: "", img: "malailegpiece.jpg", prices: [{ label: "سنگل", price: 400 }] },
-      { name: "چکن ملائی چیسٹ پیس", desc: "", img: "malaichestpiece.jpg", prices: [{ label: "سنگل", price: 450 }] },
-      { name: "چکن کباب (6P)", desc: "", img: "chickenkabab.jpg", prices: [{ label: "6P", price: 900 }] },
-      { name: "ریشمی کباب (6P)", desc: "", img: "rashmikabab.jpg", prices: [{ label: "6P", price: 1000 }] },
-      { name: "ترکش کباب (6P)", desc: "", img: "turkishkabab.jpg", prices: [{ label: "6P", price: 1600 }] },
-      { name: "گولہ کباب (4P)", desc: "", img: "golakabab.jpg", prices: [{ label: "4P", price: 650 }] },
-      { name: "بیف کباب", desc: "", img: "beefkabab.jpg", prices: [{ label: "فل", price: 1200 }] },
-      { name: "گرل فش", desc: "", img: "grillfish.jpg", prices: [{ label: "فل", price: 1600 }] },
-      { name: "افغانی گرل فش", desc: "", img: "afghani grill fish.jpg", prices: [{ label: "فل", price: 1700 }] }
+      {
+        name: "تکہ بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "tikkaboti.jpg",
+        prices: [
+          { label: "Plate", price: 1000 },
+          { label: "HALF", price: 500 },
+          { label: "seekh", price: 200 }
+        ]
+      },
+      {
+        name: "قلمی تکہ",
+        desc: "4P اور سنگل پیس",
+        img: "qalmitikka.png",
+        prices: [
+          { label: "4P", price: 800 },
+          { label: "Piece", price: 200 }
+        ]
+      },
+      {
+        name: "ملائی بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "malaiboti.jpg",
+        prices: [
+          { label: "PLATE", price: 1200 },
+          { label: "HALF", price: 600 },
+          { label: "SEAKH", price: 200 }
+        ]
+      },
+      {
+        name: "افغانی بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "afganiboti.jpg",
+        prices: [
+          { label: "plate", price: 1100 },
+          { label: "half", price: 550 },
+          { label: "seakh", price: 200 }
+        ]
+      },
+      {
+        name: "چکن اچاری بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "chickenachariboti.jpg",
+        prices: [
+          { label: "PLATE", price: 1000 },
+          { label: "HALF", price: 500 },
+          { label: "seekh", price: 180 }
+        ]
+      },
+      {
+        name: "کستوری بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "kastoriboti.jpg",
+        prices: [
+          { label: "PLATE", price: 1600 },
+          { label: "HALF", price: 800 },
+          { label: "seekh", price: 300 }
+        ]
+      },
+      {
+        name: "گرین بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "greenboti.jpg",
+        prices: [
+          { label: "PLATE", price: 1100 },
+          { label: "HALF", price: 550 },
+          { label: "seekh", price: 200 }
+        ]
+      },
+      {
+        name: "ترکش بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "turkishboti.jpg",
+        prices: [
+          { label: "Plate", price: 1400 },
+          { label: "Half", price: 700 },
+          { label: "Seekh", price: 250 }
+        ]
+      },
+      {
+        name: "چشتو بوٹی",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "chushtoboti.jpg",
+        prices: [
+          { label: "Plate", price: 1600 },
+          { label: "Half", price: 800 },
+          { label: "Seekh", price: 300 }
+        ]
+      },
+      {
+        name: "چکن نمکین تکہ بوٹی",
+        desc: "Per KG",
+        img: "chickennamkeentikkaboti.jpg",
+        prices: [{ label: "KG", price: 1600 }]
+      },
+      {
+        name: "لیگ پیس",
+        desc: "سنگل پیس",
+        img: "legpiece.jpg",
+        prices: [{ label: "سنگل", price: 350 }]
+      },
+      {
+        name: "چیسٹ پیس",
+        desc: "سنگل پیس",
+        img: "chestpiece.jpg",
+        prices: [{ label: "سنگل", price: 400 }]
+      },
+      {
+        name: "چکن ملائی لیگ پیس",
+        desc: "PC",
+        img: "malailegpiece.jpg",
+        prices: [{ label: "PC", price: 400 }]
+      },
+      {
+        name: "چکن ملائی چیسٹ پیس",
+        desc: "PC",
+        img: "malaichestpiece.jpg",
+        prices: [{ label: "pc", price: 450 }]
+      },
+      {
+        name: "چکن کباب",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "chickenkabab.jpg",
+        prices: [
+          { label: "PLATE", price: 900 },
+          { label: "HALF", price: 450 },
+          { label: "seekh", price: 150 }
+        ]
+      },
+      {
+        name: "ریشمی کباب",
+        desc: "پلیٹ، ہاف اور سیخ آپشنز",
+        img: "rashmikabab.jpg",
+        prices: [
+          { label: "PLATE", price: 1000 },
+          { label: "HALF", price: 500 },
+          { label: "seekh", price: 180 }
+        ]
+      },
+      {
+        name: "ترکش کباب",
+        desc: "فل، ہاف اور سیخ آپشنز",
+        img: "turkishkabab.jpg",
+        prices: [
+          { label: "Full", price: 1600 },
+          { label: "Half", price: 800 },
+          { label: "Seekh", price: 300 }
+        ]
+      },
+      {
+        name: "گولہ کباب",
+        desc: "4Pc اور سیخ",
+        img: "golakabab.jpg",
+        prices: [
+          { label: "4Pc", price: 650 },
+          { label: "seekh", price: 180 }
+        ]
+      },
+      {
+        name: "بیف کباب",
+        desc: "پلیٹ اور سیخ",
+        img: "beefkabab.jpg",
+        prices: [
+          { label: "PLATE", price: 1200 },
+          { label: "seekh", price: 200 }
+        ]
+      },
+      {
+        name: "گرل فش",
+        desc: "فل اور ہاف",
+        img: "grillfish.jpg",
+        prices: [
+          { label: "فل", price: 1600 },
+          { label: "Half", price: 800 }
+        ]
+      },
+      {
+        name: "افغانی گرل فش",
+        desc: "فل اور ہاف",
+        img: "afghani grill fish.jpg",
+        prices: [
+          { label: "full", price: 1700 },
+          { label: "half", price: 850 }
+        ]
+      }
     ]
   },
   {
