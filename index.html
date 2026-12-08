@@ -64,6 +64,22 @@
       }
     }
 
+    @keyframes orderSpinClick {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.12);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    .btn-spin-active {
+      animation: orderSpinClick 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
     body {
       font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
@@ -679,6 +695,11 @@
 
     .btn-accent { background: var(--jamni-dark); color: #fde047; }
     .btn-success { background: var(--wa); color: #fff; }
+    .btn-back-order {
+      background: #fef9c3;
+      color: var(--jamni-dark);
+      border: 1.5px solid var(--jamni);
+    }
     .btn-loc { background: var(--jamni); color: #fde047; padding: 7px 13px; font-size: 0.82rem; margin-top: 7px; }
 
     .modal-backdrop {
@@ -713,6 +734,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
@@ -834,7 +856,7 @@
       <span>🔍</span>
       <input id="searchInput" class="search-box" type="text" placeholder="ڈش تلاش کریں (اردو یا انگلش میں: karahi, biryani, naan, mutton, beef, chicken)..." />
     </div>
-    <button type="button" class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
+    <button type="button" class="btn btn-accent" onclick="openCart(this)">🛒 کارٹ (<span id="topCount">0</span>)</button>
   </div>
   <div class="cat-bar-wrap">
     <button type="button" class="cat-nav-btn" onclick="slideCats('prev')" title="پچھلی کیٹیگریز">✨ پچھلی</button>
@@ -852,14 +874,17 @@
     <span>🛍️</span>
     <div><strong id="barItems">0 آئٹمز</strong> • کل بل: <strong id="barTotal">Rs. 0</strong></div>
   </div>
-  <button type="button" class="btn btn-accent" onclick="openCart()">آرڈر مکمل کریں ←</button>
+  <button type="button" class="btn btn-accent" id="orderCompleteBtn" onclick="openCart(this)">آرڈر مکمل کریں ←</button>
 </div>
 
 <div class="modal-backdrop" id="cartModal">
   <div class="modal">
     <div class="modal-head">
       <h2>🛒 آپ کا آرڈر</h2>
-      <button type="button" class="btn" onclick="closeCart()">✕</button>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="btn btn-back-order" onclick="closeCart()">↩ آرڈر واپس</button>
+        <button type="button" class="btn" onclick="closeCart()">✕</button>
+      </div>
     </div>
     <div id="cartItemsList"></div>
     <div class="field">
@@ -881,6 +906,7 @@
     </div>
     <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
       <button type="button" class="btn btn-success" style="flex:1; justify-content:center;" onclick="sendWhatsAppOrder()">💬 واٹس ایپ پر آرڈر بھیجیں</button>
+      <button type="button" class="btn btn-back-order" onclick="closeCart()">↩ آرڈر واپس کریں</button>
       <button type="button" class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">🗑️ خالی کریں</button>
     </div>
   </div>
@@ -1731,7 +1757,18 @@ function updateBar() {
   document.getElementById("barTotal").textContent = "Rs. " + t.total;
 }
 
-function openCart() {
+function openCart(btnEl) {
+  if (btnEl) {
+    btnEl.classList.remove("btn-spin-active");
+    void btnEl.offsetWidth;
+    btnEl.classList.add("btn-spin-active");
+    setTimeout(function() {
+      btnEl.classList.remove("btn-spin-active");
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }, 260);
+    return;
+  }
   renderCartModal();
   document.getElementById("cartModal").classList.add("open");
 }
@@ -1785,6 +1822,7 @@ function renderCartModal() {
             '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
             "<span><strong>" + item.qty + "</strong></span>" +
             '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+            '<button type="button" class="qty-btn" title="آئٹم ہٹائیں" onclick="changeQty(' + i + ', -999)">✕</button>' +
           "</div>" +
         "</div>"
       );
