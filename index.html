@@ -632,6 +632,37 @@
       transform: scale(0.92);
     }
 
+    .dish-cancel-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .dish-cancel-btn {
+      width: 100%;
+      background: #fff5f5;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+      line-height: 1.4;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .dish-cancel-btn:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    .dish-cancel-btn:active {
+      transform: scale(0.96);
+    }
+
     .toast-msg {
       position: fixed;
       bottom: 78px;
@@ -777,13 +808,30 @@
     .cart-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
       gap: 8px;
     }
 
-    .qty-controls { display: flex; align-items: center; gap: 7px; }
+    .order-nums-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .order-num-tag {
+      background: #fef9c3;
+      border: 1px solid #eab308;
+      color: var(--jamni-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .qty-btn {
       width: 28px;
       height: 28px;
@@ -1734,6 +1782,21 @@ function renderMenu() {
       });
 
       card.appendChild(priceRow);
+
+      const cancelRow = document.createElement("div");
+      cancelRow.className = "dish-cancel-row";
+
+      const dishCancelBtn = document.createElement("button");
+      dishCancelBtn.type = "button";
+      dishCancelBtn.className = "dish-cancel-btn";
+      dishCancelBtn.textContent = "✕ آرڈر کینسل";
+      dishCancelBtn.onclick = function() {
+        cancelDishOrder(it.name);
+      };
+
+      cancelRow.appendChild(dishCancelBtn);
+      card.appendChild(cancelRow);
+
       grid.appendChild(card);
     });
 
@@ -1768,13 +1831,39 @@ function renderMenu() {
   }
 }
 
+function getOrderNumbersText(qty) {
+  if (qty < 2) return "";
+  const nums = [];
+  for (let i = 1; i <= qty; i++) {
+    nums.push("آرڈر #" + i);
+  }
+  return nums.join("، ");
+}
+
 function addToCart(name, label, price) {
   const key = name + " (" + label + ")";
   const found = cart.find(function(x) { return x.key === key; });
   if (found) found.qty += 1;
   else cart.push({ key: key, name: name, label: label, price: price, qty: 1 });
+  const currentItem = cart.find(function(x) { return x.key === key; });
   updateBar();
-  showToast("✅ کارٹ میں شامل: " + name + " (" + label + ")");
+  if (currentItem && currentItem.qty >= 2) {
+    showToast("✅ " + name + " (" + getOrderNumbersText(currentItem.qty) + ")");
+  } else {
+    showToast("✅ کارٹ میں شامل: " + name + " (" + label + ")");
+  }
+}
+
+function cancelDishOrder(dishName) {
+  const beforeLen = cart.length;
+  cart = cart.filter(function(x) { return x.name !== dishName; });
+  updateBar();
+  renderCartModal();
+  if (cart.length < beforeLen) {
+    showToast("✕ " + dishName + " کا آرڈر کینسل کر دیا گیا");
+  } else {
+    showToast("ℹ️ " + dishName + " کارٹ میں موجود نہیں ہے");
+  }
 }
 
 function changeQty(idx, delta) {
@@ -1871,11 +1960,21 @@ function renderCartModal() {
     list.innerHTML = '<p style="padding:16px 0; color:#4a1259; text-align:center;">آپ کی کارٹ ابھی خالی ہے۔</p>';
   } else {
     list.innerHTML = cart.map(function(item, i) {
+      let numsHtml = "";
+      if (item.qty >= 2) {
+        const tags = [];
+        for (let n = 1; n <= item.qty; n++) {
+          tags.push('<span class="order-num-tag">آرڈر #' + n + "</span>");
+        }
+        numsHtml = '<div class="order-nums-wrap">' + tags.join("") + "</div>";
+      }
+
       return (
         '<div class="cart-line">' +
           "<div>" +
             "<strong>" + item.name + "</strong> <small>(" + item.label + ")</small><br/>" +
             "<small>Rs. " + item.price + " × " + item.qty + " = Rs. " + (item.price * item.qty) + "</small>" +
+            numsHtml +
           "</div>" +
           '<div class="qty-controls">' +
             '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
@@ -1905,7 +2004,11 @@ function sendWhatsAppOrder() {
   }
   msg += "----------------\n";
   cart.forEach(function(x) {
-    msg += "• " + x.name + " (" + x.label + ") × " + x.qty + " = Rs. " + (x.price * x.qty) + "\n";
+    let line = "• " + x.name + " (" + x.label + ") × " + x.qty + " = Rs. " + (x.price * x.qty);
+    if (x.qty >= 2) {
+      line += " [" + getOrderNumbersText(x.qty) + "]";
+    }
+    msg += line + "\n";
   });
   msg += "----------------\n*کل بل: Rs. " + t.total + "*";
 
