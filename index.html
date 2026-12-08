@@ -30,8 +30,7 @@
       background-color: var(--bg);
       color: var(--jamni-dark);
       line-height: 1.85;
-      padding-bottom: 105px;
-      overflow-x: hidden;
+      padding-bottom: 100px;
     }
 
     .ltr-num {
@@ -42,69 +41,12 @@
     }
 
     header {
-      position: relative;
       background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: var(--jamni-dark);
       padding: 18px 16px 22px;
       text-align: center;
       border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .header-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .header-center {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .side-showcase {
-      display: none;
-      width: 225px;
-      flex-shrink: 0;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 8px;
-      border-radius: 18px;
-      background: rgba(44, 7, 54, 0.10);
-      border: 2px solid rgba(74, 18, 89, 0.28);
-    }
-
-    .side-thumb {
-      width: 100%;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 11px;
-      border: 2px solid var(--jamni);
-      background: #fff;
-      box-shadow: 0 4px 10px rgba(44, 7, 54, 0.18);
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .side-thumb:hover {
-      transform: scale(1.06);
-    }
-
-    .side-thumb.span-two {
-      grid-column: span 2;
-      height: 82px;
-    }
-
-    @media (min-width: 960px) {
-      .side-showcase {
-        display: grid;
-      }
     }
 
     .brand-badge {
@@ -123,7 +65,7 @@
     }
 
     .top-banner-wrap {
-      max-width: 460px;
+      max-width: 520px;
       margin: 0 auto 8px;
       background: transparent;
     }
@@ -131,7 +73,7 @@
     .top-banner-img {
       display: block;
       max-width: 100%;
-      max-height: 180px;
+      max-height: 190px;
       width: auto;
       height: auto;
       margin: 0 auto;
@@ -186,12 +128,6 @@
       border: none;
       cursor: pointer;
       line-height: 1.4;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(44, 7, 54, 0.18);
     }
 
     .pill-wa { background: var(--wa); color: #fff; }
@@ -246,7 +182,6 @@
     .search-box:focus {
       outline: none;
       border-color: var(--jamni);
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
     }
 
     .cat-bar-wrap {
@@ -309,12 +244,6 @@
       font-size: 0.84rem;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .cat-btn:hover {
-      transform: translateY(-2px);
-      background: #fef9c3;
     }
 
     .cat-btn.active {
@@ -327,196 +256,104 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 14px 0;
+      padding: 10px 14px 0;
     }
 
-    .cat-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 14px;
-      margin-top: 6px;
-    }
-
-    .cat-launch-card {
-      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 70%, #fef9c3 100%);
-      border: 2px solid #e5d49f;
-      border-right: 7px solid var(--jamni);
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      text-align: right;
-      font-family: inherit;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.22s ease, border-color 0.2s ease;
-    }
-
-    .cat-launch-card:hover {
-      transform: translateY(-5px) scale(1.02);
-      border-color: var(--jamni);
-      box-shadow: 0 12px 24px rgba(74, 18, 89, 0.16);
-      background: linear-gradient(145deg, #fef9c3 0%, #fde047 100%);
-    }
-
-    .cat-launch-card:active {
-      transform: scale(0.97);
-    }
-
-    .cat-card-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .cat-card-icon {
-      width: 48px;
-      height: 48px;
+    .section-toggle-btn {
+      width: 100%;
+      margin: 14px 0 0;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, rgba(250,204,21,0.38), rgba(234,179,8,0.16));
+      border: 1.5px solid #e5d49f;
+      border-right: 6px solid var(--jamni);
       border-radius: 14px;
-      background: var(--jamni-dark);
-      color: #fde047;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(44, 7, 54, 0.2);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
-    .cat-card-title {
-      font-size: 1.04rem;
+    .section-toggle-btn:hover {
+      background: linear-gradient(90deg, rgba(250,204,21,0.55), rgba(234,179,8,0.28));
+    }
+
+    .section-toggle-btn.is-open {
+      background: linear-gradient(135deg, var(--jamni-dark), var(--jamni));
+      border-color: var(--jamni);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
       font-weight: 900;
       color: var(--jamni-dark);
-      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.5;
     }
 
-    .cat-card-sub {
-      font-size: 0.78rem;
-      font-weight: 800;
+    .section-toggle-btn.is-open .section-title {
+      color: #fde047;
+    }
+
+    .section-right-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .section-count {
+      background: #fff;
       color: var(--jamni);
-    }
-
-    .cat-card-pill {
-      background: var(--jamni-dark);
-      color: #fde047;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .fly-drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(44, 7, 54, 0.72);
-      backdrop-filter: blur(3px);
-      z-index: 80;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .fly-drawer-backdrop.open {
-      display: flex;
-      animation: backdropFade 0.25s ease-out;
-    }
-
-    @keyframes backdropFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .fly-drawer {
-      width: 100%;
-      max-width: 1120px;
-      height: 92vh;
-      background: var(--bg);
-      border-top: 6px solid var(--jamni);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 -14px 40px rgba(44, 7, 54, 0.35);
-      animation: flyUpSheet 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes flyUpSheet {
-      0% {
-        opacity: 0;
-        transform: translateY(100%) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .fly-drawer-header {
-      background: linear-gradient(135deg, var(--jamni-dark), var(--jamni));
-      color: #fde047;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      border-bottom: 3px solid #eab308;
-    }
-
-    .fly-drawer-title {
-      font-size: 1.18rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      line-height: 1.4;
-    }
-
-    .fly-drawer-count {
-      background: rgba(253, 224, 71, 0.18);
-      border: 1px solid #fde047;
-      color: #fde047;
+      border: 1.5px solid var(--jamni);
       padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
+      font-weight: 800;
     }
 
-    .fly-close-btn {
-      background: #fde047;
-      color: var(--jamni-dark);
-      border: none;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.86rem;
-      cursor: pointer;
-      font-family: inherit;
+    .section-arrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      transition: transform 0.15s ease;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--jamni-dark);
+      color: #fde047;
+      font-size: 0.78rem;
+      font-weight: 900;
     }
 
-    .fly-close-btn:hover {
-      transform: scale(1.05);
-      background: #fef08a;
+    .section-toggle-btn.is-open .section-arrow {
+      background: #fde047;
+      color: var(--jamni-dark);
     }
 
-    .fly-drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 16px 115px;
+    .section-panel {
+      display: none;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--jamni);
+      border-top: none;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+
+    .section-panel.open {
+      display: block;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 15px;
+      gap: 14px;
     }
 
     .item-card {
@@ -529,16 +366,6 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: var(--shadow-sm);
-      opacity: 0;
-      transform: translateY(26px);
-      animation: drawerCardRise 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    @keyframes drawerCardRise {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .dish-photo {
@@ -604,61 +431,11 @@
       font-size: 0.82rem;
       font-family: inherit;
       line-height: 1.5;
-      transition: transform 0.14s ease, background 0.14s ease;
     }
 
     .add-btn:hover {
       background: var(--gold);
       border-color: var(--jamni);
-      transform: translateY(-2px);
-    }
-
-    .add-btn:active {
-      transform: scale(0.95);
-    }
-
-    .card-undo-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .undo-btn {
-      background: #fef2f2;
-      border: 1.5px solid #ef4444;
-      color: #991b1b;
-      padding: 4px 10px;
-      border-radius: 9px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 0.76rem;
-      font-family: inherit;
-      line-height: 1.4;
-      transition: background 0.15s ease;
-    }
-
-    .undo-btn:hover {
-      background: #fee2e2;
-    }
-
-    .remove-item-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1.5px solid #ef4444;
-      background: #fef2f2;
-      color: #991b1b;
-      font-weight: 900;
-      cursor: pointer;
-      font-size: 0.8rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .remove-item-btn:hover {
-      background: #fee2e2;
     }
 
     .cart-bar {
@@ -676,8 +453,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 95;
-      box-shadow: 0 10px 28px rgba(74, 18, 89, 0.28);
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(74, 18, 89, 0.22);
     }
 
     .cart-info {
@@ -712,8 +489,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(44, 7, 54, 0.72);
-      z-index: 120;
+      background: rgba(44, 7, 54, 0.65);
+      z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 14px;
@@ -731,12 +508,6 @@
       border-radius: 18px;
       padding: 20px;
       border-top: 5px solid var(--jamni);
-      animation: modalFlyUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes modalFlyUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .modal-head {
@@ -759,7 +530,7 @@
       gap: 8px;
     }
 
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-controls { display: flex; align-items: center; gap: 7px; }
     .qty-btn {
       width: 28px;
       height: 28px;
@@ -816,41 +587,25 @@
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="side-showcase" aria-label="بٹیر کڑاہی، مٹن اور بیف">
-      <img class="side-thumb span-two" src="spbatairkarahi.png" alt="بٹیر کڑاہی" onerror="this.style.display='none'" />
-      <img class="side-thumb" src="muttonkarahi.jpg" alt="مٹن کڑاہی" onerror="this.style.display='none'" />
-      <img class="side-thumb" src="beefkarahi.jpg" alt="بیف کڑاہی" onerror="this.style.display='none'" />
-    </div>
+  <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
 
-    <div class="header-center">
-      <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
+  <div class="top-banner-wrap">
+    <img class="top-banner-img" src="rasoi-header.jpg" alt="رسوئی Restaurant & cafe" />
+  </div>
 
-      <div class="top-banner-wrap">
-        <img class="top-banner-img" src="rasoi-header.jpg" alt="رسوئی Restaurant & cafe" />
-      </div>
+  <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
 
-      <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
+  <div class="location-strip">
+    <span>📍 پتہ:</span>
+    <span class="ltr-num">Layyah Road, Chowk Azam</span>
+  </div>
 
-      <div class="location-strip">
-        <span>📍 پتہ:</span>
-        <span class="ltr-num">Layyah Road, Chowk Azam</span>
-      </div>
-
-      <div class="header-actions">
-        <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
-          <span>💬 واٹس ایپ رابطہ:</span>
-          <span class="ltr-num">0337-7292931</span>
-        </a>
-        <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
-      </div>
-    </div>
-
-    <div class="side-showcase" aria-label="باربی کیو پلیٹر، کشمیری چائے اور چائے">
-      <img class="side-thumb span-two" src="sprasoimixbarbq-platter.png" alt="باربی کیو پلیٹر" onerror="this.style.display='none'" />
-      <img class="side-thumb" src="kashmirichae.jpg" alt="کشمیری چائے" onerror="this.style.display='none'" />
-      <img class="side-thumb" src="karakchae.jpg" alt="چائے" onerror="this.style.display='none'" />
-    </div>
+  <div class="header-actions">
+    <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
+      <span>💬 واٹس ایپ رابطہ:</span>
+      <span class="ltr-num">0337-7292931</span>
+    </a>
+    <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
   </div>
 </header>
 
@@ -870,20 +625,6 @@
 </div>
 
 <main class="container" id="menuContainer"></main>
-
-<div class="fly-drawer-backdrop" id="categoryDrawer" onclick="handleDrawerBackdrop(event)">
-  <div class="fly-drawer">
-    <div class="fly-drawer-header">
-      <div class="fly-drawer-title">
-        <span id="drawerIcon">🍽️</span>
-        <span id="drawerTitle">کیٹیگری</span>
-        <span class="fly-drawer-count" id="drawerCount">0 آئٹمز</span>
-      </div>
-      <button type="button" class="fly-close-btn" onclick="closeCategoryDrawer()">✕ بند کریں</button>
-    </div>
-    <div class="fly-drawer-body" id="drawerBody"></div>
-  </div>
-</div>
 
 <div class="cart-bar">
   <div class="cart-info">
@@ -982,13 +723,13 @@ const MENU_DATA = [
       },
       {
         name: "چکن قورمہ",
-        desc: "پلیٹ 300، ہاف 150 اور دیگر ریٹس (250، 200)",
+        desc: "پلیٹ، ہاف پلیٹ اور اوپن ریٹ (200، 300)",
         img: "chickenqorma.jpg",
         prices: [
-          { label: "پلیٹ", price: 300 },
-          { label: "ہاف", price: 150 },
-          { label: "250", price: 250 },
-          { label: "200", price: 200 }
+          { label: "پلیٹ", price: 250 },
+          { label: "ہاف پلیٹ", price: 150 },
+          { label: "200", price: 200 },
+          { label: "300", price: 300 }
         ]
       }
     ]
@@ -1374,7 +1115,7 @@ function matchesSearch(it, categoryName, rawQuery) {
 }
 
 let selectedCategory = "All";
-let activeDrawerCategory = null;
+let expandedCategories = {};
 let cart = [];
 let customerLocationUrl = "";
 
@@ -1393,11 +1134,10 @@ function renderCategories() {
 
   const allBtn = document.createElement("button");
   allBtn.type = "button";
-  allBtn.className = "cat-btn" + (selectedCategory === "All" && !activeDrawerCategory ? " active" : "");
-  allBtn.textContent = "✨ تمام کیٹیگریز";
+  allBtn.className = "cat-btn" + (selectedCategory === "All" ? " active" : "");
+  allBtn.textContent = "✨ تمام مینو";
   allBtn.onclick = function() {
     selectedCategory = "All";
-    closeCategoryDrawer();
     renderCategories();
     renderMenu();
   };
@@ -1406,172 +1146,16 @@ function renderCategories() {
   MENU_DATA.forEach(function(group) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "cat-btn" + (activeDrawerCategory === group.category ? " active" : "");
+    btn.className = "cat-btn" + (selectedCategory === group.category ? " active" : "");
     btn.textContent = group.icon + " " + group.category;
     btn.onclick = function() {
-      openCategoryDrawer(group.category);
+      selectedCategory = group.category;
+      expandedCategories[group.category] = true;
+      renderCategories();
+      renderMenu();
     };
     bar.appendChild(btn);
   });
-}
-
-function buildDishCard(it, groupIcon, idx) {
-  const card = document.createElement("div");
-  card.className = "item-card";
-  card.style.animationDelay = Math.min(idx * 45, 360) + "ms";
-
-  if (it.img) {
-    const photo = document.createElement("img");
-    photo.className = "dish-photo";
-    photo.src = it.img;
-    photo.alt = it.name;
-    photo.onerror = function() { this.remove(); };
-    card.appendChild(photo);
-  }
-
-  const top = document.createElement("div");
-  top.className = "item-top";
-
-  const badge = document.createElement("div");
-  badge.className = "dish-badge";
-  badge.textContent = groupIcon;
-
-  const info = document.createElement("div");
-  const nameEl = document.createElement("div");
-  nameEl.className = "item-name";
-  nameEl.textContent = it.name;
-  info.appendChild(nameEl);
-
-  if (it.desc) {
-    const descEl = document.createElement("div");
-    descEl.className = "item-desc";
-    descEl.textContent = it.desc;
-    info.appendChild(descEl);
-  }
-
-  top.appendChild(badge);
-  top.appendChild(info);
-  card.appendChild(top);
-
-  const actionWrap = document.createElement("div");
-
-  const priceRow = document.createElement("div");
-  priceRow.className = "price-row";
-
-  const undoRow = document.createElement("div");
-  undoRow.className = "card-undo-row";
-  undoRow.setAttribute("data-undo-for", encodeURIComponent(it.name));
-
-  it.prices.forEach(function(p) {
-    const addBtn = document.createElement("button");
-    addBtn.type = "button";
-    addBtn.className = "add-btn";
-    if (String(p.label).trim() === String(p.price).trim()) {
-      addBtn.textContent = "➕ Rs. " + p.price;
-    } else {
-      addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
-    }
-    addBtn.onclick = function() {
-      addToCart(it.name, p.label, p.price);
-      renderCardUndoRow(it.name, undoRow);
-    };
-    priceRow.appendChild(addBtn);
-  });
-
-  actionWrap.appendChild(priceRow);
-  actionWrap.appendChild(undoRow);
-  renderCardUndoRow(it.name, undoRow);
-
-  card.appendChild(actionWrap);
-  return card;
-}
-
-function openCategoryDrawer(categoryName) {
-  const group = MENU_DATA.find(function(g) { return g.category === categoryName; });
-  if (!group) return;
-
-  activeDrawerCategory = categoryName;
-  renderCategories();
-
-  document.getElementById("drawerIcon").textContent = group.icon;
-  document.getElementById("drawerTitle").textContent = group.category;
-  document.getElementById("drawerCount").textContent = group.items.length + " آئٹمز";
-
-  const body = document.getElementById("drawerBody");
-  body.innerHTML = "";
-  body.scrollTop = 0;
-
-  const grid = document.createElement("div");
-  grid.className = "grid";
-
-  group.items.forEach(function(it, idx) {
-    grid.appendChild(buildDishCard(it, group.icon, idx));
-  });
-
-  body.appendChild(grid);
-  document.getElementById("categoryDrawer").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeCategoryDrawer() {
-  activeDrawerCategory = null;
-  document.getElementById("categoryDrawer").classList.remove("open");
-  document.body.style.overflow = "";
-  renderCategories();
-}
-
-function handleDrawerBackdrop(e) {
-  if (e.target && e.target.id === "categoryDrawer") {
-    closeCategoryDrawer();
-  }
-}
-
-function renderCardUndoRow(itemName, undoContainer) {
-  if (!undoContainer) return;
-  const matching = cart.filter(function(c) { return c.name === itemName && c.qty > 0; });
-  if (!matching.length) {
-    undoContainer.innerHTML = "";
-    undoContainer.style.display = "none";
-    return;
-  }
-  undoContainer.style.display = "flex";
-  undoContainer.innerHTML = matching.map(function(m) {
-    const safeKey = encodeURIComponent(m.key);
-    return (
-      '<button type="button" class="undo-btn" onclick="undoCartKey(\'' + safeKey + '\')">' +
-        "➖ " + m.label + " (" + m.qty + ") واپس لیں" +
-      "</button>"
-    );
-  }).join("");
-}
-
-function refreshAllCardUndoRows() {
-  const rows = document.querySelectorAll("[data-undo-for]");
-  rows.forEach(function(el) {
-    const dishName = decodeURIComponent(el.getAttribute("data-undo-for") || "");
-    renderCardUndoRow(dishName, el);
-  });
-}
-
-function undoCartKey(encodedKey) {
-  const key = decodeURIComponent(encodedKey);
-  const idx = cart.findIndex(function(x) { return x.key === key; });
-  if (idx === -1) return;
-  cart[idx].qty -= 1;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
-  updateBar();
-  refreshAllCardUndoRows();
-  if (document.getElementById("cartModal").classList.contains("open")) {
-    renderCartModal();
-  }
-}
-
-function removeCartIdx(idx) {
-  if (!cart[idx]) return;
-  cart.splice(idx, 1);
-  updateBar();
-  refreshAllCardUndoRows();
-  renderCartModal();
 }
 
 function renderMenu() {
@@ -1580,78 +1164,136 @@ function renderMenu() {
   if (!container) return;
   const q = input ? input.value.trim() : "";
   container.innerHTML = "";
-
-  if (q) {
-    closeCategoryDrawer();
-    let matchedAny = false;
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    let cardIndex = 0;
-
-    MENU_DATA.forEach(function(group) {
-      group.items.forEach(function(it) {
-        if (matchesSearch(it, group.category, q)) {
-          matchedAny = true;
-          grid.appendChild(buildDishCard(it, group.icon, cardIndex++));
-        }
-      });
-    });
-
-    if (matchedAny) {
-      container.appendChild(grid);
-    } else {
-      const emptyMsg = document.createElement("p");
-      emptyMsg.style.textAlign = "center";
-      emptyMsg.style.padding = "40px";
-      emptyMsg.style.color = "#4a1259";
-      emptyMsg.textContent = "🔍 کوئی ڈش نہیں ملی، اردو یا انگلش میں کوئی اور نام لکھ کر تلاش کریں۔";
-      container.appendChild(emptyMsg);
-    }
-    return;
-  }
-
-  const cardsGrid = document.createElement("div");
-  cardsGrid.className = "cat-cards-grid";
+  let matchedAny = false;
 
   MENU_DATA.forEach(function(group) {
-    const cardBtn = document.createElement("button");
-    cardBtn.type = "button";
-    cardBtn.className = "cat-launch-card";
-    cardBtn.onclick = function() {
-      openCategoryDrawer(group.category);
+    if (selectedCategory !== "All" && selectedCategory !== group.category) return;
+    const filtered = group.items.filter(function(it) {
+      return matchesSearch(it, group.category, q);
+    });
+    if (!filtered.length) return;
+    matchedAny = true;
+
+    const isOpen = Boolean(q || selectedCategory !== "All" || expandedCategories[group.category]);
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "section-toggle-btn" + (isOpen ? " is-open" : "");
+
+    const secTitle = document.createElement("span");
+    secTitle.className = "section-title";
+    secTitle.textContent = group.icon + " " + group.category;
+
+    const rightMeta = document.createElement("span");
+    rightMeta.className = "section-right-meta";
+
+    const secCount = document.createElement("span");
+    secCount.className = "section-count";
+    secCount.textContent = filtered.length + " آئٹمز";
+
+    const arrowSpan = document.createElement("span");
+    arrowSpan.className = "section-arrow";
+    arrowSpan.textContent = isOpen ? "▲ بند کریں" : "▼ دیکھیں";
+
+    rightMeta.appendChild(secCount);
+    rightMeta.appendChild(arrowSpan);
+    toggleBtn.appendChild(secTitle);
+    toggleBtn.appendChild(rightMeta);
+
+    const panel = document.createElement("div");
+    panel.className = "section-panel" + (isOpen ? " open" : "");
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    filtered.forEach(function(it) {
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      if (it.img) {
+        const photo = document.createElement("img");
+        photo.className = "dish-photo";
+        photo.src = it.img;
+        photo.alt = it.name;
+        photo.onerror = function() { this.remove(); };
+        card.appendChild(photo);
+      }
+
+      const top = document.createElement("div");
+      top.className = "item-top";
+
+      const badge = document.createElement("div");
+      badge.className = "dish-badge";
+      badge.textContent = group.icon;
+
+      const info = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.className = "item-name";
+      nameEl.textContent = it.name;
+      info.appendChild(nameEl);
+
+      if (it.desc) {
+        const descEl = document.createElement("div");
+        descEl.className = "item-desc";
+        descEl.textContent = it.desc;
+        info.appendChild(descEl);
+      }
+
+      top.appendChild(badge);
+      top.appendChild(info);
+      card.appendChild(top);
+
+      const priceRow = document.createElement("div");
+      priceRow.className = "price-row";
+
+      it.prices.forEach(function(p) {
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "add-btn";
+        if (String(p.label).trim() === String(p.price).trim()) {
+          addBtn.textContent = "➕ Rs. " + p.price;
+        } else {
+          addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
+        }
+        addBtn.onclick = function() {
+          addToCart(it.name, p.label, p.price);
+        };
+        priceRow.appendChild(addBtn);
+      });
+
+      card.appendChild(priceRow);
+      grid.appendChild(card);
+    });
+
+    panel.appendChild(grid);
+
+    toggleBtn.onclick = function() {
+      const currentlyOpen = panel.classList.contains("open");
+      if (currentlyOpen) {
+        panel.classList.remove("open");
+        toggleBtn.classList.remove("is-open");
+        arrowSpan.textContent = "▼ دیکھیں";
+        expandedCategories[group.category] = false;
+      } else {
+        panel.classList.add("open");
+        toggleBtn.classList.add("is-open");
+        arrowSpan.textContent = "▲ بند کریں";
+        expandedCategories[group.category] = true;
+      }
     };
 
-    const left = document.createElement("div");
-    left.className = "cat-card-left";
-
-    const iconBox = document.createElement("div");
-    iconBox.className = "cat-card-icon";
-    iconBox.textContent = group.icon;
-
-    const textWrap = document.createElement("div");
-    const title = document.createElement("div");
-    title.className = "cat-card-title";
-    title.textContent = group.category;
-
-    const sub = document.createElement("div");
-    sub.className = "cat-card-sub";
-    sub.textContent = group.items.length + " ڈشز موجود ہیں";
-
-    textWrap.appendChild(title);
-    textWrap.appendChild(sub);
-    left.appendChild(iconBox);
-    left.appendChild(textWrap);
-
-    const pill = document.createElement("span");
-    pill.className = "cat-card-pill";
-    pill.textContent = "کھولیں ↑";
-
-    cardBtn.appendChild(left);
-    cardBtn.appendChild(pill);
-    cardsGrid.appendChild(cardBtn);
+    container.appendChild(toggleBtn);
+    container.appendChild(panel);
   });
 
-  container.appendChild(cardsGrid);
+  if (!matchedAny) {
+    const emptyMsg = document.createElement("p");
+    emptyMsg.style.textAlign = "center";
+    emptyMsg.style.padding = "40px";
+    emptyMsg.style.color = "#4a1259";
+    emptyMsg.textContent = "🔍 کوئی ڈش نہیں ملی، اردو یا انگلش میں کوئی اور نام لکھ کر تلاش کریں۔";
+    container.appendChild(emptyMsg);
+  }
 }
 
 function addToCart(name, label, price) {
@@ -1667,14 +1309,12 @@ function changeQty(idx, delta) {
   cart[idx].qty += delta;
   if (cart[idx].qty <= 0) cart.splice(idx, 1);
   updateBar();
-  refreshAllCardUndoRows();
   renderCartModal();
 }
 
 function clearCart() {
   cart = [];
   updateBar();
-  refreshAllCardUndoRows();
   renderCartModal();
 }
 
@@ -1742,10 +1382,9 @@ function renderCartModal() {
             "<small>Rs. " + item.price + " × " + item.qty + " = Rs. " + (item.price * item.qty) + "</small>" +
           "</div>" +
           '<div class="qty-controls">' +
-            '<button type="button" class="qty-btn" title="تعداد کم کریں" onclick="changeQty(' + i + ', -1)">-</button>' +
+            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
             "<span><strong>" + item.qty + "</strong></span>" +
-            '<button type="button" class="qty-btn" title="تعداد بڑھائیں" onclick="changeQty(' + i + ', 1)">+</button>' +
-            '<button type="button" class="remove-item-btn" title="آئٹم ہٹائیں" onclick="removeCartIdx(' + i + ')">✕</button>' +
+            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
           "</div>" +
         "</div>"
       );
