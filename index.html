@@ -76,8 +76,26 @@
       }
     }
 
+    @keyframes dishPicSpin {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.08);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
     .btn-spin-active {
       animation: orderSpinClick 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .pic-spin-active {
+      animation: dishPicSpin 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      border-color: var(--jamni) !important;
+      box-shadow: 0 8px 20px rgba(74, 18, 89, 0.25) !important;
     }
 
     body {
@@ -654,6 +672,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       z-index: 50;
       animation: softPulse 2.6s infinite ease-in-out;
     }
@@ -666,6 +686,13 @@
       font-weight: 800;
       color: var(--jamni-dark);
       line-height: 1.5;
+    }
+
+    .cart-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -695,6 +722,11 @@
 
     .btn-accent { background: var(--jamni-dark); color: #fde047; }
     .btn-success { background: var(--wa); color: #fff; }
+    .btn-cancel-bar {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #dc2626;
+    }
     .btn-back-order {
       background: #fef9c3;
       color: var(--jamni-dark);
@@ -874,7 +906,10 @@
     <span>🛍️</span>
     <div><strong id="barItems">0 آئٹمز</strong> • کل بل: <strong id="barTotal">Rs. 0</strong></div>
   </div>
-  <button type="button" class="btn btn-accent" id="orderCompleteBtn" onclick="openCart(this)">آرڈر مکمل کریں ←</button>
+  <div class="cart-bar-actions">
+    <button type="button" class="btn btn-cancel-bar" onclick="cancelOrderFromBar()">✕ کینسل آرڈر</button>
+    <button type="button" class="btn btn-accent" id="orderCompleteBtn" onclick="openCart(this)">آرڈر مکمل کریں ←</button>
+  </div>
 </div>
 
 <div class="modal-backdrop" id="cartModal">
@@ -1635,13 +1670,17 @@ function renderMenu() {
       card.className = "item-card";
       card.style.animationDelay = Math.min(idx * 40, 280) + "ms";
 
+      let photoEl = null;
       if (it.img) {
-        const photo = document.createElement("img");
-        photo.className = "dish-photo";
-        photo.src = it.img;
-        photo.alt = it.name;
-        photo.onerror = function() { this.remove(); };
-        card.appendChild(photo);
+        photoEl = document.createElement("img");
+        photoEl.className = "dish-photo";
+        photoEl.src = it.img;
+        photoEl.alt = it.name;
+        photoEl.onerror = function() {
+          if (photoEl === this) photoEl = null;
+          this.remove();
+        };
+        card.appendChild(photoEl);
       }
 
       const top = document.createElement("div");
@@ -1681,6 +1720,14 @@ function renderMenu() {
           addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
         }
         addBtn.onclick = function() {
+          if (photoEl && photoEl.isConnected) {
+            photoEl.classList.remove("pic-spin-active");
+            void photoEl.offsetWidth;
+            photoEl.classList.add("pic-spin-active");
+            setTimeout(function() {
+              if (photoEl) photoEl.classList.remove("pic-spin-active");
+            }, 560);
+          }
           addToCart(it.name, p.label, p.price);
         };
         priceRow.appendChild(addBtn);
@@ -1742,6 +1789,18 @@ function clearCart() {
   cart = [];
   updateBar();
   renderCartModal();
+}
+
+function cancelOrderFromBar() {
+  if (!cart.length) {
+    showToast("ℹ️ کارٹ پہلے سے خالی ہے");
+    return;
+  }
+  if (!confirm("کیا آپ واقعی موجودہ آرڈر کینسل کرنا چاہتے ہیں؟")) return;
+  cart = [];
+  updateBar();
+  renderCartModal();
+  showToast("🗑️ آرڈر کینسل کر دیا گیا ہے");
 }
 
 function getTotals() {
