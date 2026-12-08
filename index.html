@@ -42,12 +42,69 @@
     }
 
     header {
+      position: relative;
       background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: var(--jamni-dark);
       padding: 18px 16px 22px;
       text-align: center;
       border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-center {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .side-showcase {
+      display: none;
+      width: 225px;
+      flex-shrink: 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(44, 7, 54, 0.10);
+      border: 2px solid rgba(74, 18, 89, 0.28);
+    }
+
+    .side-thumb {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 11px;
+      border: 2px solid var(--jamni);
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(44, 7, 54, 0.18);
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .side-thumb:hover {
+      transform: scale(1.06);
+    }
+
+    .side-thumb.span-two {
+      grid-column: span 2;
+      height: 82px;
+    }
+
+    @media (min-width: 960px) {
+      .side-showcase {
+        display: grid;
+      }
     }
 
     .brand-badge {
@@ -66,7 +123,7 @@
     }
 
     .top-banner-wrap {
-      max-width: 520px;
+      max-width: 460px;
       margin: 0 auto 8px;
       background: transparent;
     }
@@ -74,7 +131,7 @@
     .top-banner-img {
       display: block;
       max-width: 100%;
-      max-height: 190px;
+      max-height: 180px;
       width: auto;
       height: auto;
       margin: 0 auto;
@@ -273,7 +330,6 @@
       padding: 14px 14px 0;
     }
 
-    /* مین اسکرین پر کیٹیگری کارڈز کا گرڈ */
     .cat-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -352,7 +408,6 @@
       flex-shrink: 0;
     }
 
-    /* فل اسکرین فلائی-اَپ ڈراور / اوورلے */
     .fly-drawer-backdrop {
       display: none;
       position: fixed;
@@ -606,7 +661,6 @@
       background: #fee2e2;
     }
 
-    /* کارٹ بار فلائی اوورلے کے بھی اوپر رہے گی */
     .cart-bar {
       position: fixed;
       bottom: 12px;
@@ -762,25 +816,44 @@
 <body>
 
 <header>
-  <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
+  <div class="header-inner">
+    <!-- بائیں طرف: بٹیر کڑاہی، مٹن، بیف -->
+    <div class="side-showcase" aria-label="بٹیر کڑاہی، مٹن اور بیف">
+      <img class="side-thumb span-two" src="spbatairkarahi.png" alt="بٹیر کڑاہی" onerror="this.style.display='none'" />
+      <img class="side-thumb" src="muttonkarahi.jpg" alt="مٹن کڑاہی" onerror="this.style.display='none'" />
+      <img class="side-thumb" src="beefkarahi.jpg" alt="بیف کڑاہی" onerror="this.style.display='none'" />
+    </div>
 
-  <div class="top-banner-wrap">
-    <img class="top-banner-img" src="rasoi-header.jpg" alt="رسوئی Restaurant & cafe" />
-  </div>
+    <!-- درمیانی حصہ -->
+    <div class="header-center">
+      <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
 
-  <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
+      <div class="top-banner-wrap">
+        <img class="top-banner-img" src="rasoi-header.jpg" alt="رسوئی Restaurant & cafe" />
+      </div>
 
-  <div class="location-strip">
-    <span>📍 پتہ:</span>
-    <span class="ltr-num">Layyah Road, Chowk Azam</span>
-  </div>
+      <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
 
-  <div class="header-actions">
-    <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
-      <span>💬 واٹس ایپ رابطہ:</span>
-      <span class="ltr-num">0337-7292931</span>
-    </a>
-    <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
+      <div class="location-strip">
+        <span>📍 پتہ:</span>
+        <span class="ltr-num">Layyah Road, Chowk Azam</span>
+      </div>
+
+      <div class="header-actions">
+        <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
+          <span>💬 واٹس ایپ رابطہ:</span>
+          <span class="ltr-num">0337-7292931</span>
+        </a>
+        <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
+      </div>
+    </div>
+
+    <!-- دائیں طرف: باربی کیو پلیٹر، کشمیری چائے، چائے -->
+    <div class="side-showcase" aria-label="باربی کیو پلیٹر، کشمیری چائے اور چائے">
+      <img class="side-thumb span-two" src="sprasoimixbarbq-platter.png" alt="باربی کیو پلیٹر" onerror="this.style.display='none'" />
+      <img class="side-thumb" src="kashmirichae.jpg" alt="کشمیری چائے" onerror="this.style.display='none'" />
+      <img class="side-thumb" src="karakchae.jpg" alt="چائے" onerror="this.style.display='none'" />
+    </div>
   </div>
 </header>
 
@@ -801,7 +874,6 @@
 
 <main class="container" id="menuContainer"></main>
 
-<!-- فل اسکرین فلائی-اَپ ڈراور -->
 <div class="fly-drawer-backdrop" id="categoryDrawer" onclick="handleDrawerBackdrop(event)">
   <div class="fly-drawer">
     <div class="fly-drawer-header">
@@ -916,10 +988,10 @@ const MENU_DATA = [
         desc: "پلیٹ، ہاف پلیٹ اور اوپن ریٹ (200، 300)",
         img: "chickenqorma.jpg",
         prices: [
-          { label: "پلیٹ", price: 250 },
+          { label: "پلیٹ", price: 300 },
           { label: "ہاف پلیٹ", price: 150 },
-          { label: "200", price: 200 },
-          { label: "300", price: 300 }
+          { label: "200", price: 250 },
+          { label: "300", price: 200 }
         ]
       }
     ]
@@ -1512,7 +1584,6 @@ function renderMenu() {
   const q = input ? input.value.trim() : "";
   container.innerHTML = "";
 
-  // اگر صارف سرچ باکس میں کچھ لکھے تو فوراً رزلٹس دکھائیں
   if (q) {
     closeCategoryDrawer();
     let matchedAny = false;
@@ -1542,7 +1613,6 @@ function renderMenu() {
     return;
   }
 
-  // نارمل حالت میں خوبصورت کیٹیگری کارڈز دکھائیں جن پر کلک کرنے سے فلائی-اَپ ونڈو کھلے
   const cardsGrid = document.createElement("div");
   cardsGrid.className = "cat-cards-grid";
 
