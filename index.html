@@ -817,14 +817,12 @@
 
 <header>
   <div class="header-inner">
-    <!-- بائیں طرف: بٹیر کڑاہی، مٹن، بیف -->
     <div class="side-showcase" aria-label="بٹیر کڑاہی، مٹن اور بیف">
       <img class="side-thumb span-two" src="spbatairkarahi.png" alt="بٹیر کڑاہی" onerror="this.style.display='none'" />
       <img class="side-thumb" src="muttonkarahi.jpg" alt="مٹن کڑاہی" onerror="this.style.display='none'" />
       <img class="side-thumb" src="beefkarahi.jpg" alt="بیف کڑاہی" onerror="this.style.display='none'" />
     </div>
 
-    <!-- درمیانی حصہ -->
     <div class="header-center">
       <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
 
@@ -848,7 +846,6 @@
       </div>
     </div>
 
-    <!-- دائیں طرف: باربی کیو پلیٹر، کشمیری چائے، چائے -->
     <div class="side-showcase" aria-label="باربی کیو پلیٹر، کشمیری چائے اور چائے">
       <img class="side-thumb span-two" src="sprasoimixbarbq-platter.png" alt="باربی کیو پلیٹر" onerror="this.style.display='none'" />
       <img class="side-thumb" src="kashmirichae.jpg" alt="کشمیری چائے" onerror="this.style.display='none'" />
@@ -984,13 +981,14 @@ const MENU_DATA = [
         ]
       },
       {
-        name: "چکن قورمہ"
+        name: "چکن قورمہ",
+        desc: "پلیٹ 300، ہاف 150 اور دیگر ریٹس (250، 200)",
         img: "chickenqorma.jpg",
         prices: [
           { label: "پلیٹ", price: 300 },
-          { label: "ہاف پلیٹ", price: 150 },
-          { label: "200", price: 250 },
-          { label: "300", price: 200 }
+          { label: "ہاف", price: 150 },
+          { label: "250", price: 250 },
+          { label: "200", price: 200 }
         ]
       }
     ]
