@@ -19,9 +19,9 @@
       --muted: #57534e;
       --border: #f3e8c8;
       --wa: #16a34a;
-      --shadow-sm: 0 4px 12px rgba(74, 18, 89, 0.06);
-      --shadow-md: 0 10px 25px rgba(74, 18, 89, 0.14);
-      --shadow-hover: 0 14px 28px rgba(74, 18, 89, 0.18);
+      --shadow-sm: 0 6px 16px rgba(74, 18, 89, 0.07);
+      --shadow-md: 0 12px 28px rgba(74, 18, 89, 0.16);
+      --shadow-hover: 0 18px 36px rgba(74, 18, 89, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,31 +29,52 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(18px) scale(0.985);
       }
       to {
         opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(120%) skewX(-22deg);
+      }
+      55%, 100% {
+        transform: translateX(-180%) skewX(-22deg);
+      }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% {
         transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-3px);
       }
     }
 
     @keyframes softPulse {
       0%, 100% {
-        box-shadow: 0 10px 28px rgba(74, 18, 89, 0.22);
+        box-shadow: 0 10px 28px rgba(74, 18, 89, 0.24), 0 0 0 0 rgba(250, 204, 21, 0.45);
       }
       50% {
-        box-shadow: 0 12px 32px rgba(74, 18, 89, 0.34);
+        box-shadow: 0 14px 34px rgba(74, 18, 89, 0.34), 0 0 0 6px rgba(250, 204, 21, 0);
       }
     }
 
     body {
       font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at top right, rgba(250, 204, 21, 0.12), transparent 45%),
-                        radial-gradient(circle at bottom left, rgba(74, 18, 89, 0.05), transparent 45%);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(250, 204, 21, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(74, 18, 89, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.12), transparent 45%);
       color: var(--jamni-dark);
       line-height: 1.85;
-      padding-bottom: 100px;
+      padding-bottom: 105px;
+      overflow-x: hidden;
     }
 
     .ltr-num {
@@ -64,37 +85,55 @@
     }
 
     header {
-      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 48%, #eab308 100%);
       color: var(--jamni-dark);
-      padding: 18px 16px 22px;
+      padding: 20px 16px 24px;
       text-align: center;
       border-bottom: 5px solid var(--jamni);
       box-shadow: var(--shadow-md);
-      animation: fadeSlideUp 0.55s ease both;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: shimmerSweep 4.2s infinite ease-in-out;
     }
 
     .brand-badge {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(74, 18, 89, 0.10);
+      background: rgba(74, 18, 89, 0.11);
       border: 1.5px solid var(--jamni);
       color: var(--jamni-dark);
-      padding: 3px 14px;
+      padding: 3px 16px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       margin-bottom: 10px;
       line-height: 1.4;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .brand-badge:hover {
-      transform: translateY(-2px);
-      background: rgba(74, 18, 89, 0.16);
+      animation: floatBadge 3s ease-in-out infinite;
     }
 
     .top-banner-wrap {
+      position: relative;
+      z-index: 1;
       max-width: 520px;
       margin: 0 auto 8px;
       background: transparent;
@@ -110,15 +149,17 @@
       border-radius: 14px;
       background: transparent;
       mix-blend-mode: normal;
-      filter: none;
-      transition: transform 0.3s ease;
+      filter: drop-shadow(0 6px 14px rgba(44, 7, 54, 0.16));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .top-banner-img:hover {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
     header .sub {
+      position: relative;
+      z-index: 1;
       font-size: 0.94rem;
       color: var(--jamni);
       font-weight: 800;
@@ -127,6 +168,8 @@
     }
 
     .location-strip {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -139,16 +182,19 @@
       font-size: 0.85rem;
       font-weight: 800;
       border: 1.5px solid var(--jamni);
-      box-shadow: 0 4px 12px rgba(44, 7, 54, 0.16);
+      box-shadow: 0 5px 14px rgba(44, 7, 54, 0.22);
       line-height: 1.5;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .location-strip:hover {
       transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(44, 7, 54, 0.28);
     }
 
     .header-actions {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -168,17 +214,17 @@
       border: none;
       cursor: pointer;
       line-height: 1.4;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(44, 7, 54, 0.2);
-      filter: brightness(1.04);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(44, 7, 54, 0.24);
+      filter: brightness(1.05);
     }
 
     .pill-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .pill-wa { background: var(--wa); color: #fff; }
@@ -188,11 +234,11 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 253, 245, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 253, 245, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 2px solid #f1dfab;
       padding: 10px 0 10px;
-      box-shadow: 0 4px 12px rgba(74, 18, 89, 0.05);
+      box-shadow: 0 6px 16px rgba(74, 18, 89, 0.07);
     }
 
     .controls {
@@ -235,7 +281,7 @@
     .search-box:focus {
       outline: none;
       border-color: var(--jamni);
-      box-shadow: 0 0 0 3px rgba(74, 18, 89, 0.12);
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35);
     }
 
     .cat-bar-wrap {
@@ -272,7 +318,7 @@
     }
 
     .cat-nav-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .cats {
@@ -302,17 +348,18 @@
       font-size: 0.84rem;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cat-btn:hover {
       transform: translateY(-2px);
       border-color: var(--jamni);
-      box-shadow: var(--shadow-sm);
+      background: #fefce8;
+      box-shadow: 0 5px 12px rgba(74, 18, 89, 0.12);
     }
 
     .cat-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .cat-btn.active {
@@ -320,7 +367,7 @@
       color: var(--jamni-dark);
       border: 2px solid var(--jamni);
       font-weight: 900;
-      box-shadow: 0 4px 12px rgba(74, 18, 89, 0.15);
+      box-shadow: 0 6px 16px rgba(74, 18, 89, 0.2);
     }
 
     .container {
@@ -333,7 +380,7 @@
       width: 100%;
       margin: 14px 0 0;
       padding: 12px 16px;
-      background: linear-gradient(90deg, rgba(250,204,21,0.38), rgba(234,179,8,0.16));
+      background: linear-gradient(90deg, rgba(250,204,21,0.42), rgba(234,179,8,0.18));
       border: 1.5px solid #e5d49f;
       border-right: 6px solid var(--jamni);
       border-radius: 14px;
@@ -344,12 +391,12 @@
       font-family: inherit;
       text-align: right;
       box-shadow: var(--shadow-sm);
-      transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
-      animation: fadeSlideUp 0.45s ease both;
+      transition: background 0.22s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .section-toggle-btn:hover {
-      background: linear-gradient(90deg, rgba(250,204,21,0.58), rgba(234,179,8,0.28));
+      background: linear-gradient(90deg, rgba(250,204,21,0.62), rgba(234,179,8,0.32));
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
@@ -363,6 +410,7 @@
       border-color: var(--jamni);
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
+      box-shadow: 0 8px 20px rgba(44, 7, 54, 0.22);
     }
 
     .section-title {
@@ -418,16 +466,17 @@
     .section-panel {
       display: none;
       padding: 14px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
       border: 1.5px solid var(--jamni);
       border-top: none;
       border-bottom-left-radius: 14px;
       border-bottom-right-radius: 14px;
+      box-shadow: inset 0 4px 12px rgba(74, 18, 89, 0.04);
     }
 
     .section-panel.open {
       display: block;
-      animation: fadeSlideUp 0.32s ease both;
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .grid {
@@ -437,8 +486,10 @@
     }
 
     .item-card {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
       border: 1.5px solid var(--border);
+      border-top: 3px solid rgba(234, 179, 8, 0.55);
       border-radius: 16px;
       padding: 16px;
       display: flex;
@@ -447,14 +498,15 @@
       gap: 12px;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-      animation: fadeSlideUp 0.35s ease both;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .item-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
-      border-color: #eab308;
+      border-color: var(--gold);
+      border-top-color: var(--jamni);
     }
 
     .dish-photo {
@@ -464,11 +516,12 @@
       border-radius: 12px;
       border: 1.5px solid #f1dfab;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
 
     .item-card:hover .dish-photo {
-      transform: scale(1.04);
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(44, 7, 54, 0.14);
     }
 
     .item-top {
@@ -489,11 +542,12 @@
       justify-content: center;
       font-size: 1.25rem;
       flex-shrink: 0;
-      transition: transform 0.25s ease;
+      box-shadow: 0 3px 8px rgba(74, 18, 89, 0.1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .item-card:hover .dish-badge {
-      transform: rotate(-6deg) scale(1.05);
+      transform: rotate(-8deg) scale(1.08);
     }
 
     .item-name {
@@ -520,7 +574,7 @@
 
     .add-btn {
       flex: 1 1 115px;
-      background: var(--gold-light);
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
       border: 1.5px solid #ca8a04;
       color: var(--jamni-dark);
       padding: 7px 10px;
@@ -530,18 +584,43 @@
       font-size: 0.82rem;
       font-family: inherit;
       line-height: 1.5;
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .add-btn:hover {
-      background: linear-gradient(135deg, #fde047, #facc15);
+      background: linear-gradient(135deg, #fde047, #eab308);
       border-color: var(--jamni);
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(74, 18, 89, 0.14);
+      box-shadow: 0 6px 14px rgba(74, 18, 89, 0.18);
     }
 
     .add-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--jamni-dark);
+      color: #fde047;
+      border: 2px solid var(--gold);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(44, 7, 54, 0.3);
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .cart-bar {
@@ -551,7 +630,7 @@
       right: 12px;
       max-width: 1096px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #fde047, #eab308);
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
       color: var(--jamni-dark);
       padding: 12px 18px;
       border-radius: 16px;
@@ -560,7 +639,7 @@
       justify-content: space-between;
       align-items: center;
       z-index: 50;
-      animation: softPulse 2.8s infinite ease-in-out;
+      animation: softPulse 2.6s infinite ease-in-out;
     }
 
     .cart-info {
@@ -585,17 +664,17 @@
       gap: 6px;
       font-family: inherit;
       line-height: 1.4;
-      transition: transform 0.16s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       filter: brightness(1.05);
-      box-shadow: 0 5px 12px rgba(44, 7, 54, 0.18);
+      box-shadow: 0 6px 14px rgba(44, 7, 54, 0.2);
     }
 
     .btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-accent { background: var(--jamni-dark); color: #fde047; }
@@ -606,8 +685,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(44, 7, 54, 0.65);
-      backdrop-filter: blur(3px);
+      background: rgba(44, 7, 54, 0.68);
+      backdrop-filter: blur(4px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -626,7 +705,8 @@
       border-radius: 18px;
       padding: 20px;
       border-top: 5px solid var(--jamni);
-      animation: fadeSlideUp 0.26s ease both;
+      box-shadow: 0 20px 44px rgba(44, 7, 54, 0.35);
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .modal-head {
@@ -664,7 +744,7 @@
 
     .qty-btn:hover {
       background: #fde047;
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     .field { margin-top: 11px; }
@@ -683,7 +763,7 @@
     .field input:focus {
       outline: none;
       border-color: var(--jamni);
-      box-shadow: 0 0 0 3px rgba(74, 18, 89, 0.1);
+      box-shadow: 0 0 0 3px rgba(74, 18, 89, 0.12);
     }
 
     .loc-status { font-size: 0.8rem; color: var(--muted); margin-top: 5px; word-break: break-all; line-height: 1.6; }
@@ -764,6 +844,8 @@
 </div>
 
 <main class="container" id="menuContainer"></main>
+
+<div id="toastMsg" class="toast-msg"></div>
 
 <div class="cart-bar">
   <div class="cart-info">
@@ -862,12 +944,12 @@ const MENU_DATA = [
       },
       {
         name: "چکن قورمہ",
-        desc: "پلیٹ، ہاف پلیٹ اور اوپن ریٹ (200، 300)",
+        desc: "پلیٹ، ہاف پلیٹ اور اوپن ریٹ (250، 300)",
         img: "chickenqorma.jpg",
         prices: [
-          { label: "پلیٹ", price: 250 },
+          { label: "پلیٹ", price: 300 },
           { label: "ہاف پلیٹ", price: 150 },
-          { label: "200", price: 200 },
+          { label: "250", price: 250 },
           { label: "300", price: 300 }
         ]
       }
@@ -1257,6 +1339,18 @@ let selectedCategory = "All";
 let expandedCategories = {};
 let cart = [];
 let customerLocationUrl = "";
+let toastTimer = null;
+
+function showToast(text) {
+  const el = document.getElementById("toastMsg");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.classList.remove("show");
+  }, 1600);
+}
 
 function slideCats(dir) {
   const bar = document.getElementById("catBar");
@@ -1305,7 +1399,7 @@ function renderMenu() {
   container.innerHTML = "";
   let matchedAny = false;
 
-  MENU_DATA.forEach(function(group) {
+  MENU_DATA.forEach(function(group, gIdx) {
     if (selectedCategory !== "All" && selectedCategory !== group.category) return;
     const filtered = group.items.filter(function(it) {
       return matchesSearch(it, group.category, q);
@@ -1318,6 +1412,7 @@ function renderMenu() {
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "section-toggle-btn" + (isOpen ? " is-open" : "");
+    toggleBtn.style.animationDelay = Math.min(gIdx * 40, 320) + "ms";
 
     const secTitle = document.createElement("span");
     secTitle.className = "section-title";
@@ -1348,7 +1443,7 @@ function renderMenu() {
     filtered.forEach(function(it, idx) {
       const card = document.createElement("div");
       card.className = "item-card";
-      card.style.animationDelay = Math.min(idx * 35, 280) + "ms";
+      card.style.animationDelay = Math.min(idx * 40, 280) + "ms";
 
       if (it.img) {
         const photo = document.createElement("img");
@@ -1442,6 +1537,7 @@ function addToCart(name, label, price) {
   if (found) found.qty += 1;
   else cart.push({ key: key, name: name, label: label, price: price, qty: 1 });
   updateBar();
+  showToast("✅ کارٹ میں شامل: " + name + " (" + label + ")");
 }
 
 function changeQty(idx, delta) {
